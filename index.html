@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Bodeguilla — Coctelería Rock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0906;
+    --bg-panel:#141009;
+    --bg-panel-2:#1a140c;
+    --ink:#ece2c9;
+    --ink-dim:#b7ab8c;
+    --accent:#c1603c;
+    --accent-soft:#8a4530;
+    --deep:#5e160f;
+    --line:#8a8264;
+    --line-faint:rgba(138,130,100,0.35);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  h1,h2,h3{
+    font-family:'Cinzel', serif;
+    font-weight:600;
+    letter-spacing:0.04em;
+    color:var(--ink);
+  }
+
+  .wordmark{
+    font-family:'UnifrakturCook', cursive;
+    font-weight:700;
+    line-height:1;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    padding:22px 0;
+    background:linear-gradient(to bottom, rgba(11,9,6,0.92), rgba(11,9,6,0));
+    transition:padding 0.3s ease;
+  }
+  .nav-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-brand{
+    font-family:'UnifrakturCook', cursive;
+    font-size:1.5rem;
+    color:var(--accent);
+  }
+  nav.links{
+    display:flex;
+    gap:34px;
+  }
+  nav.links a{
+    font-family:'Cinzel', serif;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    color:var(--ink-dim);
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--accent);
+    transition:width 0.35s ease;
+  }
+  nav.links a:hover{color:var(--ink);}
+  nav.links a:hover::after{width:100%;}
+
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    padding:120px 24px 80px;
+  }
+  .rays{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:0;
+    opacity:0.55;
+  }
+  .rays svg{
+    width:min(160vh, 1400px);
+    height:min(160vh, 1400px);
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    animation:heroIn 1.4s ease-out both;
+  }
+  @keyframes heroIn{
+    from{opacity:0; transform:translateY(18px) scale(0.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+  .hero-emblem{
+    width:200px;
+    height:200px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 40px rgba(193,96,60,0.25));
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(3.2rem, 9vw, 6.4rem);
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .hero .sub{
+    font-family:'Cinzel', serif;
+    font-size:0.82rem;
+    letter-spacing:0.32em;
+    color:var(--accent);
+    margin-bottom:26px;
+  }
+  .hero p.tagline{
+    max-width:480px;
+    font-size:1.25rem;
+    font-style:italic;
+    color:var(--ink-dim);
+    margin-bottom:38px;
+  }
+  .btn{
+    display:inline-block;
+    padding:14px 38px;
+    border:1px solid var(--line);
+    font-family:'Cinzel', serif;
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    color:var(--ink);
+    transition:all 0.35s ease;
+  }
+  .btn:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#0b0906;
+  }
+
+  .hero-scroll{
+    position:absolute;
+    bottom:34px;
+    left:50%;
+    transform:translateX(-50%);
+    width:1px;
+    height:52px;
+    background:linear-gradient(to bottom, transparent, var(--line));
+    z-index:2;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{
+    padding:120px 0;
+    position:relative;
+  }
+  .kicker{
+    font-family:'Cinzel', serif;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-size:clamp(2.1rem, 4vw, 3rem);
+    margin-bottom:28px;
+  }
+  .rule{
+    width:64px;
+    height:2px;
+    background:var(--accent);
+    margin:0 0 34px;
+  }
+  .rule.center{margin-left:auto; margin-right:auto;}
+
+  /* ---------- STORY ---------- */
+  .story{
+    background:var(--bg-panel);
+    border-top:1px solid var(--line-faint);
+    border-bottom:1px solid var(--line-faint);
+  }
+  .story .wrap{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .scrollwork{
+    width:100%;
+    height:100%;
+    min-height:320px;
+  }
+  .scrollwork svg{width:100%; height:100%;}
+  .story-text p{
+    max-width:640px;
+    color:var(--ink-dim);
+    margin-bottom:18px;
+  }
+  .story-text p:first-of-type{
+    font-size:1.4rem;
+    color:var(--ink);
+    font-style:italic;
+  }
+
+  /* ---------- COCTELES ---------- */
+  .menu-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 72px;
+  }
+  .menu-item{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line-faint);
+  }
+  .menu-item .name{
+    font-family:'Cinzel', serif;
+    font-size:1rem;
+    letter-spacing:0.03em;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .menu-item .desc{
+    color:var(--ink-dim);
+    font-size:0.96rem;
+    font-style:italic;
+  }
+  .menu-item .price{
+    font-family:'Cinzel', serif;
+    color:var(--accent);
+    font-size:0.95rem;
+    white-space:nowrap;
+    padding-top:2px;
+  }
+
+  /* ---------- EVENTOS ---------- */
+  .events{
+    background:var(--bg-panel-2);
+    border-top:1px solid var(--line-faint);
+    border-bottom:1px solid var(--line-faint);
+  }
+  .events .wrap{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:48px;
+  }
+  .event-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .event-row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:baseline;
+    gap:16px;
+    padding:26px 0;
+    border-bottom:1px solid var(--line-faint);
+  }
+  .event-row:first-child{padding-top:0;}
+  .event-row .ev-name{
+    font-family:'UnifrakturCook', cursive;
+    font-size:2rem;
+    color:var(--ink);
+  }
+  .event-row .ev-days{
+    font-size:0.98rem;
+    color:var(--ink-dim);
+    margin-top:4px;
+  }
+  .event-row .ev-hours{
+    font-family:'Cinzel', serif;
+    font-size:0.85rem;
+    letter-spacing:0.06em;
+    color:var(--accent);
+    text-align:right;
+  }
+
+  /* ---------- LOCAL / CONTACTO ---------- */
+  .contact .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+  }
+  .info-block{margin-bottom:30px;}
+  .info-block .label{
+    font-family:'Cinzel', serif;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  .info-block .value{color:var(--ink-dim); font-size:1.05rem;}
+  .hours-table{width:100%; border-collapse:collapse;}
+  .hours-table td{
+    padding:9px 0;
+    border-bottom:1px solid var(--line-faint);
+    font-size:0.98rem;
+    color:var(--ink-dim);
+  }
+  .hours-table td:last-child{text-align:right; color:var(--ink);}
+  .social-row{display:flex; gap:22px; margin-top:8px;}
+  .social-row a{
+    font-family:'Cinzel', serif;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+  }
+  .social-row a:hover{color:var(--accent); border-color:var(--accent);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:48px 0 36px;
+    text-align:center;
+    border-top:1px solid var(--line-faint);
+  }
+  footer .wordmark{
+    font-size:1.6rem;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+  footer p{
+    font-family:'Cinzel', serif;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    color:var(--ink-dim);
+  }
+
+  /* ---------- FOCUS STATES ---------- */
+  a:focus-visible, .btn:focus-visible{
+    outline:1px solid var(--accent);
+    outline-offset:4px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    nav.links{
+      position:fixed;
+      top:0; right:0;
+      height:100svh;
+      width:min(78vw, 320px);
+      background:var(--bg-panel);
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      gap:28px;
+      padding:0 40px;
+      transform:translateX(100%);
+      transition:transform 0.4s ease;
+      border-left:1px solid var(--line-faint);
+    }
+    nav.links.open{transform:translateX(0);}
+    .nav-toggle{
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      background:none;
+      border:none;
+      cursor:pointer;
+      z-index:60;
+      padding:6px;
+    }
+    .nav-toggle span{
+      width:22px; height:1px; background:var(--ink);
+    }
+    .story .wrap, .events .wrap, .contact .wrap{
+      grid-template-columns:1fr;
+    }
+    .scrollwork{display:none;}
+    .menu-grid{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">La Bodeguilla</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navLinks">
+      <a href="#historia">Historia</a>
+      <a href="#cocteles">Cócteles</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#local">El local</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="rays" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <g stroke="#8a8264" stroke-width="1">
+        <!-- rays generated by script below -->
+      </g>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <img src="assets/logo.jpg" alt="Emblema de La Bodeguilla, un murciélago alado" class="hero-emblem">
+    <h1 class="wordmark">La Bodeguilla</h1>
+    <div class="sub">Coctelería · Zamora</div>
+    <p class="tagline">Cócteles de autor entre gárgolas, terciopelo negro y rock a bajo volumen de conciencia.</p>
+    <a href="#local" class="btn">Ver horarios</a>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"></div>
+</section>
+
+<section class="story" id="historia">
+  <div class="wrap">
+    <div class="scrollwork" aria-hidden="true">
+      <svg viewBox="0 0 80 320" preserveAspectRatio="xMidYMid meet">
+        <g fill="none" stroke="#8a8264" stroke-width="1">
+          <path d="M40 5 C 20 20, 60 35, 40 55 C 20 75, 60 90, 40 110 C 20 130, 60 145, 40 165 C 20 185, 60 200, 40 220 C 20 240, 60 255, 40 275 C 20 295, 60 305, 40 315"/>
+          <circle cx="40" cy="55" r="4"/>
+          <circle cx="40" cy="165" r="4"/>
+          <circle cx="40" cy="275" r="4"/>
+        </g>
+      </svg>
+    </div>
+    <div class="story-text">
+      <div class="kicker">La casa</div>
+      <h2 class="section-title">Un sótano, una barra,<br>y demasiadas buenas ideas</h2>
+      <p>La Bodeguilla nació como una bodega cualquiera y terminó convertida en el rincón donde el rock y la coctelería de autor se sirven en la misma copa.</p>
+      <p>Piedra vista, luz de vela y una carta que cambia con la luna: aquí el trago se piensa como una canción, con intro, nudo y un final que se queda sonando. Cada cóctel nace en la barra, sin prisa, con destilados de temporada y técnicas que tomamos prestadas de la coctelería clásica para retorcerlas a nuestro gusto.</p>
+      <p>Las noches de directo, la barra se convierte en escenario compartido: la música manda el ritmo y los cócteles ponen el pulso.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cocteles">
+  <div class="wrap">
+    <div class="kicker">La carta</div>
+    <h2 class="section-title">Cócteles de la casa</h2>
+    <div class="rule"></div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div>
+          <div class="name">Alas Negras</div>
+          <div class="desc">Ron oscuro, café de tueste natural, licor de cacao y un toque de humo</div>
+        </div>
+        <div class="price">9€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="name">Réquiem de Ginebra</div>
+          <div class="desc">Ginebra de enebro, vermut seco, absenta y piel de pomelo quemada</div>
+        </div>
+        <div class="price">10€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="name">Sangre de Higo</div>
+          <div class="desc">Whisky ahumado, jarabe de higo, angostura y espuma de clara</div>
+        </div>
+        <div class="price">11€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="name">Vísperas</div>
+          <div class="desc">Mezcal, cordial de hibisco, lima y sal de chile</div>
+        </div>
+        <div class="price">10€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="name">Bodeguilla Sour</div>
+          <div class="desc">Pisco, clara, limón, sirope de mora y bitter de cardamomo</div>
+        </div>
+        <div class="price">9€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="name">Último Brindis</div>
+          <div class="desc">Tequila reposado, licor de café, cacao amargo y espuma de canela</div>
+        </div>
+        <div class="price">10€</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="eventos">
+  <div class="wrap">
+    <div class="scrollwork" aria-hidden="true">
+      <svg viewBox="0 0 80 320" preserveAspectRatio="xMidYMid meet">
+        <g fill="none" stroke="#8a8264" stroke-width="1">
+          <path d="M40 5 C 60 25, 20 40, 40 60 C 60 80, 20 95, 40 115 C 60 135, 20 150, 40 170 C 60 190, 20 205, 40 225 C 60 245, 20 260, 40 280 C 60 300, 20 310, 40 315"/>
+          <circle cx="40" cy="60" r="4"/>
+          <circle cx="40" cy="170" r="4"/>
+          <circle cx="40" cy="280" r="4"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="kicker">Agenda</div>
+      <h2 class="section-title">Próximos directos y noches especiales</h2>
+      <div class="event-list">
+        <div class="event-row">
+          <div>
+            <div class="ev-name">Noche de Ánimas</div>
+            <div class="ev-days">Viernes y sábado</div>
+          </div>
+          <div class="ev-hours">21.00 – 03.30</div>
+        </div>
+        <div class="event-row">
+          <div>
+            <div class="ev-name">Vermut & Vinilo</div>
+            <div class="ev-days">Domingos</div>
+          </div>
+          <div class="ev-hours">19.00 – 23.00</div>
+        </div>
+        <div class="event-row">
+          <div>
+            <div class="ev-name">Jam Session</div>
+            <div class="ev-days">Miércoles</div>
+          </div>
+          <div class="ev-hours">21.30 – 01.00</div>
+        </div>
+        <div class="event-row">
+          <div>
+            <div class="ev-name">Sesión Ad Infinitum</div>
+            <div class="ev-days">Último jueves de mes</div>
+          </div>
+          <div class="ev-hours">22.00 – cierre</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="local">
+  <div class="wrap">
+    <div>
+      <div class="kicker">El local</div>
+      <h2 class="section-title">Encuéntranos</h2>
+      <div class="info-block">
+        <div class="label">Dirección</div>
+        <div class="value">Calle de la Bodeguilla, Zamora</div>
+      </div>
+      <div class="info-block">
+        <div class="label">Reservas</div>
+        <div class="value">reservas@labodeguilla.com · 980 000 000</div>
+      </div>
+      <div class="info-block">
+        <div class="label">Síguenos</div>
+        <div class="social-row">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="kicker">Horario</div>
+      <table class="hours-table">
+        <tr><td>Lunes — Martes</td><td>Cerrado</td></tr>
+        <tr><td>Miércoles — Jueves</td><td>20.00 – 02.00</td></tr>
+        <tr><td>Viernes — Sábado</td><td>20.00 – 04.00</td></tr>
+        <tr><td>Domingo</td><td>19.00 – 02.30</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wordmark">La Bodeguilla</div>
+  <p>© 2026 La Bodeguilla — Coctelería Rock, Zamora</p>
+</footer>
+
+<script>
+  // Menú móvil
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Genera los rayos radiales del hero, como en el emblema
+  (function buildRays(){
+    const svg = document.querySelector('.rays svg g');
+    const cx = 200, cy = 200, count = 48;
+    let inner, outer;
+    for(let i=0;i<count;i++){
+      const angle = (i / count) * Math.PI * 2;
+      inner = 130 + (i % 4 === 0 ? 0 : 14);
+      outer = inner + (i % 4 === 0 ? 70 : 34);
+      const x1 = cx + Math.cos(angle) * inner;
+      const y1 = cy + Math.sin(angle) * inner;
+      const x2 = cx + Math.cos(angle) * outer;
+      const y2 = cy + Math.sin(angle) * outer;
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+      line.setAttribute('opacity', i % 4 === 0 ? 0.55 : 0.28);
+      svg.appendChild(line);
+    }
+  })();
+</script>
+
+</body>
+</html>
