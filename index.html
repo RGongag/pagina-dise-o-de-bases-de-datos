@@ -3,655 +3,2442 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La Bodeguilla — Coctelería Rock</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="vitals">
+<title>Academia BBDD — Tests Interactivos y Compendio PDF</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0906;
-    --bg-panel:#141009;
-    --bg-panel-2:#1a140c;
-    --ink:#ece2c9;
-    --ink-dim:#b7ab8c;
-    --accent:#c1603c;
-    --accent-soft:#8a4530;
-    --deep:#5e160f;
-    --line:#8a8264;
-    --line-faint:rgba(138,130,100,0.35);
-  }
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+  --ok-bg: #e8f5ee;
+  --err-bg: #fbeaea;
+  --warn-bg: #fef6e6;
 
-  *{box-sizing:border-box; margin:0; padding:0;}
+  --font-headline: 'Figtree', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Figtree', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  html{scroll-behavior:smooth;}
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
 
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Cormorant Garamond', serif;
-    font-size:19px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
-  }
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
 
-  a{color:inherit; text-decoration:none;}
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
 
-  .wrap{
-    max-width:1100px;
-    margin:0 auto;
-    padding:0 32px;
-  }
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
 
-  h1,h2,h3{
-    font-family:'Cinzel', serif;
-    font-weight:600;
-    letter-spacing:0.04em;
-    color:var(--ink);
-  }
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
 
-  .wordmark{
-    font-family:'UnifrakturCook', cursive;
-    font-weight:700;
-    line-height:1;
-  }
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+header { position: static !important; }
+button, input, select { font-family: inherit; }
 
-  /* ---------- NAV ---------- */
-  header.site-nav{
-    position:fixed;
-    top:0; left:0; right:0;
-    z-index:50;
-    padding:22px 0;
-    background:linear-gradient(to bottom, rgba(11,9,6,0.92), rgba(11,9,6,0));
-    transition:padding 0.3s ease;
-  }
-  .nav-inner{
-    max-width:1100px;
-    margin:0 auto;
-    padding:0 32px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .nav-brand{
-    font-family:'UnifrakturCook', cursive;
-    font-size:1.5rem;
-    color:var(--accent);
-  }
-  nav.links{
-    display:flex;
-    gap:34px;
-  }
-  nav.links a{
-    font-family:'Cinzel', serif;
-    font-size:0.72rem;
-    letter-spacing:0.14em;
-    color:var(--ink-dim);
-    position:relative;
-    padding-bottom:4px;
-  }
-  nav.links a::after{
-    content:"";
-    position:absolute;
-    left:0; bottom:0;
-    width:0%;
-    height:1px;
-    background:var(--accent);
-    transition:width 0.35s ease;
-  }
-  nav.links a:hover{color:var(--ink);}
-  nav.links a:hover::after{width:100%;}
+.page-shell {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+}
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.page-grid * { min-width: 0; }
 
-  .nav-toggle{display:none;}
+.top-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--card-border);
+}
+.kicker {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  margin: 0;
+  color: var(--on-surface);
+}
+.lede {
+  font-size: 1.02rem;
+  color: var(--on-surface-variant);
+  max-width: 62ch;
+  margin: var(--space-sm) 0 0 0;
+}
 
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    min-height:100svh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    overflow:hidden;
-    padding:120px 24px 80px;
-  }
-  .rays{
-    position:absolute;
-    inset:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    z-index:0;
-    opacity:0.55;
-  }
-  .rays svg{
-    width:min(160vh, 1400px);
-    height:min(160vh, 1400px);
-  }
-  .hero-content{
-    position:relative;
-    z-index:2;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    animation:heroIn 1.4s ease-out both;
-  }
-  @keyframes heroIn{
-    from{opacity:0; transform:translateY(18px) scale(0.98);}
-    to{opacity:1; transform:translateY(0) scale(1);}
-  }
-  .hero-emblem{
-    width:200px;
-    height:200px;
-    object-fit:contain;
-    filter:drop-shadow(0 0 40px rgba(193,96,60,0.25));
-    margin-bottom:18px;
-  }
-  .hero h1{
-    font-size:clamp(3.2rem, 9vw, 6.4rem);
-    color:var(--ink);
-    margin-bottom:6px;
-  }
-  .hero .sub{
-    font-family:'Cinzel', serif;
-    font-size:0.82rem;
-    letter-spacing:0.32em;
-    color:var(--accent);
-    margin-bottom:26px;
-  }
-  .hero p.tagline{
-    max-width:480px;
-    font-size:1.25rem;
-    font-style:italic;
-    color:var(--ink-dim);
-    margin-bottom:38px;
-  }
-  .btn{
-    display:inline-block;
-    padding:14px 38px;
-    border:1px solid var(--line);
-    font-family:'Cinzel', serif;
-    font-size:0.78rem;
-    letter-spacing:0.16em;
-    color:var(--ink);
-    transition:all 0.35s ease;
-  }
-  .btn:hover{
-    background:var(--accent);
-    border-color:var(--accent);
-    color:#0b0906;
-  }
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
 
-  .hero-scroll{
-    position:absolute;
-    bottom:34px;
-    left:50%;
-    transform:translateX(-50%);
-    width:1px;
-    height:52px;
-    background:linear-gradient(to bottom, transparent, var(--line));
-    z-index:2;
-  }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--body-size);
+  cursor: pointer;
+  border: 1px solid var(--primary);
+  background: var(--background);
+  color: var(--primary);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--surface-container); }
+.btn:active { transform: translateY(1px); }
+.btn.is-primary, .btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn.is-primary:hover, .btn.is-active:hover {
+  background: var(--on-primary-container);
+  border-color: var(--on-primary-container);
+}
+.btn.is-secondary {
+  border-color: var(--outline);
+  color: var(--on-surface);
+}
+.btn.is-secondary:hover { background: var(--surface-container-low); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
 
-  /* ---------- SECTION SHARED ---------- */
-  section{
-    padding:120px 0;
-    position:relative;
-  }
-  .kicker{
-    font-family:'Cinzel', serif;
-    font-size:0.72rem;
-    letter-spacing:0.22em;
-    color:var(--accent);
-    margin-bottom:14px;
-  }
-  .section-title{
-    font-size:clamp(2.1rem, 4vw, 3rem);
-    margin-bottom:28px;
-  }
-  .rule{
-    width:64px;
-    height:2px;
-    background:var(--accent);
-    margin:0 0 34px;
-  }
-  .rule.center{margin-left:auto; margin-right:auto;}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  box-shadow: var(--card-lift);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+.status-card[data-status="warn"] { border-left-color: var(--data-3); }
 
-  /* ---------- STORY ---------- */
-  .story{
-    background:var(--bg-panel);
-    border-top:1px solid var(--line-faint);
-    border-bottom:1px solid var(--line-faint);
-  }
-  .story .wrap{
-    display:grid;
-    grid-template-columns:120px 1fr;
-    gap:56px;
-    align-items:start;
-  }
-  .scrollwork{
-    width:100%;
-    height:100%;
-    min-height:320px;
-  }
-  .scrollwork svg{width:100%; height:100%;}
-  .story-text p{
-    max-width:640px;
-    color:var(--ink-dim);
-    margin-bottom:18px;
-  }
-  .story-text p:first-of-type{
-    font-size:1.4rem;
-    color:var(--ink);
-    font-style:italic;
-  }
+.kpi-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  font-variant-numeric: tabular-nums;
+  margin: var(--space-xs) 0 0 0;
+  color: var(--on-surface);
+}
+.kpi-sub {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+}
 
-  /* ---------- COCTELES ---------- */
-  .menu-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:0 72px;
-  }
-  .menu-item{
-    display:flex;
-    justify-content:space-between;
-    gap:18px;
-    padding:22px 0;
-    border-bottom:1px solid var(--line-faint);
-  }
-  .menu-item .name{
-    font-family:'Cinzel', serif;
-    font-size:1rem;
-    letter-spacing:0.03em;
-    color:var(--ink);
-    margin-bottom:6px;
-  }
-  .menu-item .desc{
-    color:var(--ink-dim);
-    font-size:0.96rem;
-    font-style:italic;
-  }
-  .menu-item .price{
-    font-family:'Cinzel', serif;
-    color:var(--accent);
-    font-size:0.95rem;
-    white-space:nowrap;
-    padding-top:2px;
-  }
+.panel {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+}
 
-  /* ---------- EVENTOS ---------- */
-  .events{
-    background:var(--bg-panel-2);
-    border-top:1px solid var(--line-faint);
-    border-bottom:1px solid var(--line-faint);
-  }
-  .events .wrap{
-    display:grid;
-    grid-template-columns:80px 1fr;
-    gap:48px;
-  }
-  .event-list{
-    display:flex;
-    flex-direction:column;
-  }
-  .event-row{
-    display:grid;
-    grid-template-columns:1fr auto;
-    align-items:baseline;
-    gap:16px;
-    padding:26px 0;
-    border-bottom:1px solid var(--line-faint);
-  }
-  .event-row:first-child{padding-top:0;}
-  .event-row .ev-name{
-    font-family:'UnifrakturCook', cursive;
-    font-size:2rem;
-    color:var(--ink);
-  }
-  .event-row .ev-days{
-    font-size:0.98rem;
-    color:var(--ink-dim);
-    margin-top:4px;
-  }
-  .event-row .ev-hours{
-    font-family:'Cinzel', serif;
-    font-size:0.85rem;
-    letter-spacing:0.06em;
-    color:var(--accent);
-    text-align:right;
-  }
+.controls-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--on-surface);
+}
+.field-control {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+}
+select.field-control { padding-right: 2rem; }
 
-  /* ---------- LOCAL / CONTACTO ---------- */
-  .contact .wrap{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:64px;
-  }
-  .info-block{margin-bottom:30px;}
-  .info-block .label{
-    font-family:'Cinzel', serif;
-    font-size:0.72rem;
-    letter-spacing:0.16em;
-    color:var(--accent);
-    margin-bottom:8px;
-  }
-  .info-block .value{color:var(--ink-dim); font-size:1.05rem;}
-  .hours-table{width:100%; border-collapse:collapse;}
-  .hours-table td{
-    padding:9px 0;
-    border-bottom:1px solid var(--line-faint);
-    font-size:0.98rem;
-    color:var(--ink-dim);
-  }
-  .hours-table td:last-child{text-align:right; color:var(--ink);}
-  .social-row{display:flex; gap:22px; margin-top:8px;}
-  .social-row a{
-    font-family:'Cinzel', serif;
-    font-size:0.75rem;
-    letter-spacing:0.1em;
-    color:var(--ink);
-    border-bottom:1px solid var(--line);
-    padding-bottom:2px;
-  }
-  .social-row a:hover{color:var(--accent); border-color:var(--accent);}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip[data-status="ok"] { background: var(--ok-bg); color: var(--secondary); }
+.chip[data-status="alert"] { background: var(--err-bg); color: var(--error); }
+.chip[data-status="warn"] { background: var(--warn-bg); color: var(--on-surface); }
 
-  /* ---------- FOOTER ---------- */
-  footer{
-    padding:48px 0 36px;
-    text-align:center;
-    border-top:1px solid var(--line-faint);
-  }
-  footer .wordmark{
-    font-size:1.6rem;
-    color:var(--accent);
-    margin-bottom:10px;
-  }
-  footer p{
-    font-family:'Cinzel', serif;
-    font-size:0.68rem;
-    letter-spacing:0.1em;
-    color:var(--ink-dim);
-  }
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.deck-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.deck-card:hover { background: var(--surface-container-low); }
+.deck-card.is-selected {
+  background: var(--surface-container);
+  border-color: var(--primary);
+}
+.deck-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+.deck-meta {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
 
-  /* ---------- FOCUS STATES ---------- */
-  a:focus-visible, .btn:focus-visible{
-    outline:1px solid var(--accent);
-    outline-offset:4px;
-  }
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--card-border);
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin: var(--space-sm) 0 var(--space-md) 0;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
 
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width:860px){
-    nav.links{
-      position:fixed;
-      top:0; right:0;
-      height:100svh;
-      width:min(78vw, 320px);
-      background:var(--bg-panel);
-      flex-direction:column;
-      justify-content:center;
-      align-items:flex-start;
-      gap:28px;
-      padding:0 40px;
-      transform:translateX(100%);
-      transition:transform 0.4s ease;
-      border-left:1px solid var(--line-faint);
-    }
-    nav.links.open{transform:translateX(0);}
-    .nav-toggle{
-      display:flex;
-      flex-direction:column;
-      gap:5px;
-      background:none;
-      border:none;
-      cursor:pointer;
-      z-index:60;
-      padding:6px;
-    }
-    .nav-toggle span{
-      width:22px; height:1px; background:var(--ink);
-    }
-    .story .wrap, .events .wrap, .contact .wrap{
-      grid-template-columns:1fr;
-    }
-    .scrollwork{display:none;}
-    .menu-grid{grid-template-columns:1fr;}
-    section{padding:80px 0;}
+.question-stem {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  line-height: 1.35;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+.options-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 48px;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  background: var(--background);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover:not(:disabled) {
+  background: var(--surface-container-low);
+  border-color: var(--primary);
+}
+.option-btn.is-chosen {
+  background: var(--surface-container);
+  border: 2px solid var(--primary);
+}
+.option-btn.is-correct {
+  background: var(--ok-bg);
+  border: 2px solid var(--tertiary);
+  color: var(--on-surface);
+}
+.option-btn.is-wrong {
+  background: var(--err-bg);
+  border: 2px solid var(--error);
+  color: var(--on-surface);
+}
+.option-letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.option-btn.is-correct .option-letter { background: var(--tertiary); color: var(--on-primary); border-color: var(--tertiary); }
+.option-btn.is-wrong .option-letter { background: var(--error); color: var(--on-error); border-color: var(--error); }
+
+.explanation-box {
+  margin-top: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded-lg);
+  border-left: var(--status-bar-width) solid var(--primary);
+  background: var(--surface-container-low);
+}
+.explanation-box[data-status="ok"] { background: var(--ok-bg); border-left-color: var(--tertiary); }
+.explanation-box[data-status="alert"] { background: var(--err-bg); border-left-color: var(--error); }
+.explanation-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.quiz-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--card-border);
+}
+
+.nav-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: var(--space-md);
+}
+.dot-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.4rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.dot-btn.is-current { border: 2px solid var(--primary); background: var(--primary-container); }
+.dot-btn.is-ok { background: var(--ok-bg); border-color: var(--tertiary); color: var(--secondary); }
+.dot-btn.is-err { background: var(--err-bg); border-color: var(--error); color: var(--error); }
+.dot-btn.is-answered { background: var(--surface-container); border-color: var(--primary); }
+
+/* Compendio PDF Reader */
+.reader-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.toc-panel {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  position: sticky;
+  top: var(--space-md);
+}
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-sm) 0 0 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.toc-btn {
+  width: 100%;
+  text-align: left;
+  min-height: 40px;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.toc-btn:hover { background: var(--surface-container-low); }
+.toc-btn.is-active {
+  background: var(--surface-container);
+  border-left-color: var(--primary);
+  color: var(--on-primary-container);
+}
+
+.pdf-page {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--card-lift);
+}
+.pdf-cover {
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.topic-block {
+  padding: var(--space-lg) 0;
+  border-bottom: var(--card-border);
+}
+.topic-block:last-child { border-bottom: 0; }
+.topic-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.topic-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+.sub-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: var(--space-md) 0 var(--space-xs) 0;
+  color: var(--on-primary-container);
+}
+.pdf-page p, .pdf-page li { max-width: 68ch; }
+.pdf-page ul { padding-left: 1.25rem; margin: var(--space-xs) 0 var(--space-sm) 0; }
+.callout-box {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  overflow-x: auto;
+  margin: var(--space-sm) 0;
+  white-space: pre-wrap;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-md) 0;
+  font-size: 0.9rem;
+}
+.data-table th {
+  text-align: left;
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-weight: 700;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 2px solid var(--outline-variant);
+}
+.data-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.diagram-wrap {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+  overflow-x: auto;
+}
+.inline-msg {
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: var(--space-sm);
+}
+.is-hidden { display: none !important; }
+
+@media (max-width: 820px) {
+  .reader-layout { grid-template-columns: 1fr; }
+  .toc-panel { position: static; }
+}
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md) var(--space-sm); gap: var(--space-md); }
+  .panel, .pdf-page { padding: var(--space-md); }
+  .btn { width: 100%; }
+  .mode-bar .btn { flex: 1 1 auto; width: auto; }
+}
+
+@media print {
+  body { background: var(--background) !important; color: var(--on-surface) !important; font-size: 11pt; }
+  .page-shell { border-top: 0; }
+  .no-print { display: none !important; }
+  #view-quiz, #view-reader.is-hidden { display: block !important; }
+  #view-quiz { display: none !important; }
+  .reader-layout { display: block !important; }
+  .pdf-page { border: 0; box-shadow: none; padding: 0; }
+  .topic-block { page-break-inside: avoid; break-inside: avoid; }
+  .topic-block + .topic-block { page-break-before: always; break-before: page; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+}
 </style>
 </head>
 <body>
+<div class="page-shell">
+  <div class="page-grid">
+    <header class="top-header no-print">
+      <div>
+        <p class="kicker">Bases de Datos · Preparación Universitaria</p>
+        <h1 class="title">Entrenador de Exámenes y Compendio PDF</h1>
+        <p class="lede">Practica todos los tests oficiales, exámenes reales y preguntas nuevas con explicación razonada de cada respuesta, o lee y exporta en PDF todo el temario (Temas 1–6 y casos prácticos).</p>
+      </div>
+      <div class="mode-bar" role="navigation" aria-label="Modos principales">
+        <button type="button" id="tab-quiz" class="btn is-active" onclick="switchView('quiz')">Tests y Exámenes</button>
+        <button type="button" id="tab-reader" class="btn" onclick="switchView('reader')">Compendio PDF Online</button>
+      </div>
+    </header>
 
-<header class="site-nav">
-  <div class="nav-inner">
-    <a href="#top" class="nav-brand">La Bodeguilla</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="links" id="navLinks">
-      <a href="#historia">Historia</a>
-      <a href="#cocteles">Cócteles</a>
-      <a href="#eventos">Eventos</a>
-      <a href="#local">El local</a>
-    </nav>
-  </div>
-</header>
+    <section class="kpi-grid no-print" aria-label="Resumen de progreso">
+      <div class="status-card" data-status="info">
+        <p class="kpi-label">Preguntas Respondidas</p>
+        <p class="kpi-value" id="stat-answered">0 / 0</p>
+        <p class="kpi-sub">Banco total disponible</p>
+      </div>
+      <div class="status-card" data-status="ok">
+        <p class="kpi-label">Tasa de Acierto</p>
+        <p class="kpi-value" id="stat-accuracy">—</p>
+        <p class="kpi-sub" id="stat-hits">0 aciertos acumulados</p>
+      </div>
+      <div class="status-card" data-status="alert">
+        <p class="kpi-label">Pendientes de Repaso</p>
+        <p class="kpi-value" id="stat-wrong">0</p>
+        <p class="kpi-sub">Preguntas falladas guardadas</p>
+      </div>
+      <div class="status-card" data-status="warn">
+        <p class="kpi-label">Temas Leídos</p>
+        <p class="kpi-value" id="stat-read">0 / 7</p>
+        <p class="kpi-sub">Bloques del compendio PDF</p>
+      </div>
+    </section>
 
-<section class="hero" id="top">
-  <div class="rays" aria-hidden="true">
-    <svg viewBox="0 0 400 400">
-      <g stroke="#8a8264" stroke-width="1">
-        <!-- rays generated by script below -->
-      </g>
-    </svg>
-  </div>
-  <div class="hero-content">
-    <img src="assets/logo.jpg" alt="Emblema de La Bodeguilla, un murciélago alado" class="hero-emblem">
-    <h1 class="wordmark">La Bodeguilla</h1>
-    <div class="sub">Coctelería · Zamora</div>
-    <p class="tagline">Cócteles de autor entre gárgolas, terciopelo negro y rock a bajo volumen de conciencia.</p>
-    <a href="#local" class="btn">Ver horarios</a>
-  </div>
-  <div class="hero-scroll" aria-hidden="true"></div>
-</section>
-
-<section class="story" id="historia">
-  <div class="wrap">
-    <div class="scrollwork" aria-hidden="true">
-      <svg viewBox="0 0 80 320" preserveAspectRatio="xMidYMid meet">
-        <g fill="none" stroke="#8a8264" stroke-width="1">
-          <path d="M40 5 C 20 20, 60 35, 40 55 C 20 75, 60 90, 40 110 C 20 130, 60 145, 40 165 C 20 185, 60 200, 40 220 C 20 240, 60 255, 40 275 C 20 295, 60 305, 40 315"/>
-          <circle cx="40" cy="55" r="4"/>
-          <circle cx="40" cy="165" r="4"/>
-          <circle cx="40" cy="275" r="4"/>
-        </g>
-      </svg>
-    </div>
-    <div class="story-text">
-      <div class="kicker">La casa</div>
-      <h2 class="section-title">Un sótano, una barra,<br>y demasiadas buenas ideas</h2>
-      <p>La Bodeguilla nació como una bodega cualquiera y terminó convertida en el rincón donde el rock y la coctelería de autor se sirven en la misma copa.</p>
-      <p>Piedra vista, luz de vela y una carta que cambia con la luna: aquí el trago se piensa como una canción, con intro, nudo y un final que se queda sonando. Cada cóctel nace en la barra, sin prisa, con destilados de temporada y técnicas que tomamos prestadas de la coctelería clásica para retorcerlas a nuestro gusto.</p>
-      <p>Las noches de directo, la barra se convierte en escenario compartido: la música manda el ritmo y los cócteles ponen el pulso.</p>
-    </div>
-  </div>
-</section>
-
-<section id="cocteles">
-  <div class="wrap">
-    <div class="kicker">La carta</div>
-    <h2 class="section-title">Cócteles de la casa</h2>
-    <div class="rule"></div>
-    <div class="menu-grid">
-      <div class="menu-item">
-        <div>
-          <div class="name">Alas Negras</div>
-          <div class="desc">Ron oscuro, café de tueste natural, licor de cacao y un toque de humo</div>
-        </div>
-        <div class="price">9€</div>
-      </div>
-      <div class="menu-item">
-        <div>
-          <div class="name">Réquiem de Ginebra</div>
-          <div class="desc">Ginebra de enebro, vermut seco, absenta y piel de pomelo quemada</div>
-        </div>
-        <div class="price">10€</div>
-      </div>
-      <div class="menu-item">
-        <div>
-          <div class="name">Sangre de Higo</div>
-          <div class="desc">Whisky ahumado, jarabe de higo, angostura y espuma de clara</div>
-        </div>
-        <div class="price">11€</div>
-      </div>
-      <div class="menu-item">
-        <div>
-          <div class="name">Vísperas</div>
-          <div class="desc">Mezcal, cordial de hibisco, lima y sal de chile</div>
-        </div>
-        <div class="price">10€</div>
-      </div>
-      <div class="menu-item">
-        <div>
-          <div class="name">Bodeguilla Sour</div>
-          <div class="desc">Pisco, clara, limón, sirope de mora y bitter de cardamomo</div>
-        </div>
-        <div class="price">9€</div>
-      </div>
-      <div class="menu-item">
-        <div>
-          <div class="name">Último Brindis</div>
-          <div class="desc">Tequila reposado, licor de café, cacao amargo y espuma de canela</div>
-        </div>
-        <div class="price">10€</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="events" id="eventos">
-  <div class="wrap">
-    <div class="scrollwork" aria-hidden="true">
-      <svg viewBox="0 0 80 320" preserveAspectRatio="xMidYMid meet">
-        <g fill="none" stroke="#8a8264" stroke-width="1">
-          <path d="M40 5 C 60 25, 20 40, 40 60 C 60 80, 20 95, 40 115 C 60 135, 20 150, 40 170 C 60 190, 20 205, 40 225 C 60 245, 20 260, 40 280 C 60 300, 20 310, 40 315"/>
-          <circle cx="40" cy="60" r="4"/>
-          <circle cx="40" cy="170" r="4"/>
-          <circle cx="40" cy="280" r="4"/>
-        </g>
-      </svg>
-    </div>
-    <div>
-      <div class="kicker">Agenda</div>
-      <h2 class="section-title">Próximos directos y noches especiales</h2>
-      <div class="event-list">
-        <div class="event-row">
-          <div>
-            <div class="ev-name">Noche de Ánimas</div>
-            <div class="ev-days">Viernes y sábado</div>
+    <!-- VISTA 1: TESTS Y EXÁMENES -->
+    <main id="view-quiz" class="no-print">
+      <section class="panel" aria-label="Configuración del test">
+        <div class="controls-row">
+          <div class="field-group">
+            <label for="select-deck" class="field-label">Seleccionar examen o bloque de test</label>
+            <select id="select-deck" class="field-control" onchange="selectDeckFromDropdown(this.value)"></select>
           </div>
-          <div class="ev-hours">21.00 – 03.30</div>
-        </div>
-        <div class="event-row">
-          <div>
-            <div class="ev-name">Vermut & Vinilo</div>
-            <div class="ev-days">Domingos</div>
+          <div class="field-group">
+            <label for="select-mode" class="field-label">Modalidad de evaluación</label>
+            <select id="select-mode" class="field-control" onchange="setQuizMode(this.value)">
+              <option value="practice">Modo Estudio (corrección y porqué al instante)</option>
+              <option value="exam">Modo Simulacro Oficial (2 mal anulan 1 bien · nota al final)</option>
+            </select>
           </div>
-          <div class="ev-hours">19.00 – 23.00</div>
-        </div>
-        <div class="event-row">
-          <div>
-            <div class="ev-name">Jam Session</div>
-            <div class="ev-days">Miércoles</div>
+          <div class="field-group">
+            <label for="select-order" class="field-label">Orden de las preguntas</label>
+            <select id="select-order" class="field-control" onchange="setOrderMode(this.value)">
+              <option value="ordered">Orden original</option>
+              <option value="shuffled">Aleatorio (mezclar preguntas)</option>
+            </select>
           </div>
-          <div class="ev-hours">21.30 – 01.00</div>
         </div>
-        <div class="event-row">
+
+        <div class="chip-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn is-secondary" onclick="startWrongReview()">Repasar solo falladas (<span id="btn-wrong-count">0</span>)</button>
+          <button type="button" class="btn is-secondary" onclick="resetCurrentProgress(this)">Reiniciar progreso</button>
+          <span class="chip" data-status="info" id="deck-badge">Cargando…</span>
+        </div>
+        <p id="quiz-notice" class="inline-msg is-hidden" role="status"></p>
+      </section>
+
+      <section class="deck-grid" id="deck-cards" style="margin-top: var(--space-lg);" aria-label="Catálogo rápido de exámenes"></section>
+
+      <section class="panel" id="quiz-stage" style="margin-top: var(--space-lg);" aria-label="Pregunta activa">
+        <div class="quiz-header">
           <div>
-            <div class="ev-name">Sesión Ad Infinitum</div>
-            <div class="ev-days">Último jueves de mes</div>
+            <p class="kicker" id="q-category">Bloque</p>
+            <span class="chip" id="q-counter">Pregunta 1 de 20</span>
           </div>
-          <div class="ev-hours">22.00 – cierre</div>
+          <div class="chip-row">
+            <span class="chip" data-status="ok" id="q-score-live">Aciertos: 0</span>
+            <span class="chip" data-status="alert" id="q-wrong-live">Fallos: 0</span>
+          </div>
         </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="q-progress-bar"></div>
+        </div>
+
+        <h2 class="question-stem" id="q-text">Cargando pregunta…</h2>
+        <div class="options-list" id="q-options"></div>
+
+        <div class="explanation-box is-hidden" id="q-explanation" role="region" aria-live="polite">
+          <p class="explanation-title" id="q-exp-title"></p>
+          <p id="q-exp-body" style="margin:0;"></p>
+        </div>
+
+        <div id="exam-summary" class="explanation-box is-hidden" style="margin-top: var(--space-lg);"></div>
+
+        <div class="quiz-footer">
+          <div class="chip-row">
+            <button type="button" class="btn is-secondary" id="btn-prev" onclick="moveQuestion(-1)">Anterior</button>
+            <button type="button" class="btn is-primary" id="btn-next" onclick="moveQuestion(1)">Siguiente</button>
+          </div>
+          <button type="button" class="btn" id="btn-finish-exam" onclick="finishExamMode()">Corregir simulacro completo</button>
+        </div>
+
+        <div class="nav-dots" id="q-dots" aria-label="Mapa de preguntas"></div>
+      </section>
+    </main>
+
+    <!-- VISTA 2: COMPENDIO PDF ONLINE -->
+    <section id="view-reader" class="is-hidden" aria-label="Lector de apuntes y compendio PDF">
+      <div class="panel no-print" style="margin-bottom: var(--space-lg);">
+        <div class="controls-row">
+          <div class="field-group">
+            <label for="pdf-search" class="field-label">Buscar concepto en todo el temario</label>
+            <input type="search" id="pdf-search" class="field-control" placeholder="Ej: integridad referencial, 3FN, división, ANSI/SPARC…" oninput="filterCompendium(this.value)">
+          </div>
+          <div class="chip-row" style="justify-self: start;">
+            <button type="button" class="btn is-primary" onclick="downloadCompendiumPDF()">Descargar PDF completo (.pdf)</button>
+            <button type="button" class="btn is-secondary" onclick="printCompendiumPDF()">Imprimir / Guardar PDF visual</button>
+            <button type="button" class="btn is-secondary" onclick="downloadCompendiumText()">Descargar Apuntes (.txt)</button>
+          </div>
+        </div>
+        <p id="pdf-search-status" class="kpi-sub" style="margin-top: var(--space-sm);">Mostrando los 7 bloques completos del temario oficial (Temas 1–6 y Casos Prácticos).</p>
       </div>
-    </div>
+
+      <div class="reader-layout">
+        <aside class="toc-panel no-print" aria-label="Índice del compendio">
+          <p class="kicker">Índice del PDF</p>
+          <ul class="toc-list" id="toc-list">
+            <li><button type="button" class="toc-btn is-active" onclick="scrollToTopic('tema-1', this)">Tema 1 · Introducción y ANSI/SPARC</button></li>
+            <li><button type="button" class="toc-btn" onclick="scrollToTopic('tema-2', this)">Tema 2 · Sistema Gestor (SGBD)</button></li>
+            <li><button type="button" class="toc-btn" onclick="scrollToTopic('tema-3', this)">Tema 3 · Modelos y Entidad-Relación</button></li>
+            <li><button type="button" class="toc-btn" onclick="scrollToTopic('tema-4', this)">Tema 4 · Modelo Relacional y Paso E/R</button></li>
+            <li><button type="button" class="toc-btn" onclick="scrollToTopic('tema-5', this)">Tema 5 · Normalización (1FN–3FN)</button></li>
+            <li><button type="button" class="toc-btn" onclick="scrollToTopic('tema-6', this)">Tema 6 · Álgebra y Cálculo Relacional</button></li>
+            <li><button type="button" class="toc-btn" onclick="scrollToTopic('anexo-practica', this)">Anexo · Consultas y Casos de Examen</button></li>
+          </ul>
+        </aside>
+
+        <article class="pdf-page" id="pdf-document">
+          <div class="pdf-cover">
+            <p class="kicker">Compendio Completo de Estudio · Bases de Datos</p>
+            <h2 class="title" style="font-size: var(--headline-size);">Manual Unificado: Teoría, Reglas de Transformación, Normalización y Lenguajes Formales</h2>
+            <p class="lede">Síntesis fiel de los Temas 1 a 6 y resolución comentada de ejercicios prácticos de examen. Optimizado para lectura en móvil e impresión directa a PDF.</p>
+          </div>
+
+          <section class="topic-block" id="tema-1" data-topic="Tema 1">
+            <div class="topic-head">
+              <h3 class="topic-title">Tema 1 · Introducción a los Sistemas de Bases de Datos</h3>
+              <button type="button" class="btn is-secondary no-print" onclick="toggleReadTopic('tema-1', this)">Marcar leído</button>
+            </div>
+            <p>Una <strong>base de datos</strong> es una colección de datos integrados y persistentes, con redundancia controlada, acompañada de sus <strong>metadatos</strong> (reglas de integridad, tipos e interrelaciones almacenados en el <strong>Diccionario de Datos</strong>). Permite superar los problemas de los sistemas de ficheros tradicionales: redundancia, inconsistencia, rigidez de búsqueda, dependencia programa-datos y falta de atomicidad ante fallos.</p>
+
+            <h4 class="sub-title">Esquema frente a Instancia</h4>
+            <ul>
+              <li><strong>Esquema (o intensión):</strong> Estructura lógica global de la base de datos. Permanece estable en el tiempo (parte estática).</li>
+              <li><strong>Instancia (o extensión):</strong> Contenido real de datos almacenados en un instante concreto. Cambia continuamente con cada inserción, borrado o actualización (parte dinámica).</li>
+            </ul>
+
+            <h4 class="sub-title">Lenguajes de Bases de Datos (DSL)</h4>
+            <ul>
+              <li><strong>DDL (Data Definition Language):</strong> Define la estructura y restricciones del esquema (tablas, claves, vistas).</li>
+              <li><strong>DML (Data Manipulation Language):</strong> Consulta, inserta, modifica o elimina datos. Puede ser <em>procedimental</em> (indica qué y cómo obtenerlo) o <em>declarativo</em> (indica qué se necesita sin especificar cómo).</li>
+              <li><strong>DCL (Data Control Language):</strong> Otorga o deniega permisos y controla la seguridad de los usuarios.</li>
+            </ul>
+
+            <h4 class="sub-title">Arquitectura de tres niveles ANSI/X3/SPARC</h4>
+            <div class="diagram-wrap" aria-label="Diagrama de los tres niveles ANSI/SPARC">
+              <svg viewBox="0 0 640 175" width="100%" height="auto" role="img" aria-hidden="true">
+                <rect x="20" y="14" width="170" height="44" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="105" y="40" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Vista Externa 1 (Usuario A)</text>
+                <rect x="235" y="14" width="170" height="44" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="320" y="40" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Vista Externa 2 (Usuario B)</text>
+                <rect x="450" y="14" width="170" height="44" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="535" y="40" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Vista Externa n</text>
+
+                <line x1="105" y1="58" x2="260" y2="84" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <line x1="320" y1="58" x2="320" y2="84" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <line x1="535" y1="58" x2="380" y2="84" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="515" y="76" font-family="Figtree,sans-serif" font-size="11" fill="var(--on-surface-variant)">Independencia Lógica</text>
+
+                <rect x="110" y="84" width="420" height="36" rx="8" fill="var(--primary)"/>
+                <text x="320" y="107" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="var(--on-primary)">Nivel Conceptual (Esquema lógico global y restricciones)</text>
+
+                <line x1="320" y1="120" x2="320" y2="136" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="485" y="132" font-family="Figtree,sans-serif" font-size="11" fill="var(--on-surface-variant)">Independencia Física</text>
+
+                <rect x="110" y="136" width="420" height="32" rx="8" fill="var(--on-surface)"/>
+                <text x="320" y="157" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="var(--background)">Nivel Interno / Físico (Ficheros, índices, punteros en disco)</text>
+              </svg>
+            </div>
+            <ul>
+              <li><strong>Correspondencia externa/conceptual:</strong> Mapea campos conceptuales con vistas externas (pueden diferir en nombre, tipo, o combinar/dividir varios campos). Garantiza la <strong>independencia lógica</strong> (los cambios en tablas conceptuales no alteran las aplicaciones ni vistas).</li>
+              <li><strong>Correspondencia conceptual/interna:</strong> Mapea el esquema lógico con el almacenamiento físico. Garantiza la <strong>independencia física</strong> (cambiar índices o discos no obliga a cambiar el esquema conceptual ni los programas).</li>
+            </ul>
+            <div class="callout-box"><strong>Clave de examen:</strong> El Administrador de la Base de Datos (DBA) define el contenido, la seguridad, el rendimiento y la estrategia de respaldo y recuperación.</div>
+          </section>
+
+          <section class="topic-block" id="tema-2" data-topic="Tema 2">
+            <div class="topic-head">
+              <h3 class="topic-title">Tema 2 · Sistema Gestor de Bases de Datos (SGBD)</h3>
+              <button type="button" class="btn is-secondary no-print" onclick="toggleReadTopic('tema-2', this)">Marcar leído</button>
+            </div>
+            <p>El <strong>SGBD (DBMS)</strong> es el software intermedio entre los datos físicos y los usuarios/aplicaciones. Controla la concurrencia, mantiene la coherencia semántica, garantiza la confidencialidad, gestiona el diccionario de datos y asegura la recuperación tras fallos.</p>
+            <table class="data-table">
+              <thead>
+                <tr><th>Componente del SGBD</th><th>Función principal</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Intérprete de DDL</strong></td><td>Interpreta instrucciones de definición y registra metadatos en el diccionario de datos.</td></tr>
+                <tr><td><strong>Precompilador / Compilador DML</strong></td><td>Traduce sentencias DML (en lenguaje anfitrión o interactivo) a instrucciones de bajo nivel optimizadas.</td></tr>
+                <tr><td><strong>Motor de evaluación de consultas</strong></td><td>Ejecuta el plan de bajo nivel generado por el compilador DML.</td></tr>
+                <tr><td><strong>Gestor de memoria intermedia (Buffer)</strong></td><td>Trae páginas de datos desde disco a memoria principal y gestiona la memoria caché.</td></tr>
+                <tr><td><strong>Gestor de archivos</strong></td><td>Asigna espacio en disco, gestiona estructuras físicas de almacenamiento y se comunica con el Sistema Operativo para restaurar ante fallos.</td></tr>
+              </tbody>
+            </table>
+            <h4 class="sub-title">Propiedades ACID de las Transacciones</h4>
+            <ul>
+              <li><strong>Atomicidad:</strong> Una transacción es una unidad lógica indivisible: se ejecuta por completo o no se ejecuta ninguna de sus instrucciones.</li>
+              <li><strong>Consistencia:</strong> Lleva la base de datos de un estado válido y coherente a otro estado válido.</li>
+              <li><strong>Aislamiento:</strong> Las transacciones concurrentes no interfieren entre sí mostrando resultados intermedios inconsistentes.</li>
+              <li><strong>Durabilidad:</strong> Una vez confirmada la transacción, sus cambios persisten incluso ante fallos del sistema o cortes de energía.</li>
+            </ul>
+          </section>
+
+          <section class="topic-block" id="tema-3" data-topic="Tema 3">
+            <div class="topic-head">
+              <h3 class="topic-title">Tema 3 · Diseño Conceptual y Modelo Entidad-Relación</h3>
+              <button type="button" class="btn is-secondary no-print" onclick="toggleReadTopic('tema-3', this)">Marcar leído</button>
+            </div>
+            <p>El ciclo de vida del diseño distingue tres fases secuenciales: <strong>Diseño Conceptual</strong> (independiente del SGBD, usa el modelo E/R), <strong>Diseño Lógico</strong> (depende del modelo —p. ej. relacional—, pero no del software concreto) y <strong>Diseño Físico</strong> (depende del SGBD específico y define índices, almacenamiento y carga).</p>
+            <ul>
+              <li><strong>Modelos lógicos clásicos:</strong> <em>Jerárquico</em> (estructura en árbol, limitado a cardinalidades 1:N), <em>En Red</em> (grafos arbitrarios, admite N:M) y <em>Relacional</em> (tablas bidimensionales y consultas declarativas).</li>
+              <li><strong>Atributos:</strong> Simples/atómicos vs. <em>compuestos</em> (ej. Dirección), monovaluados vs. <em>multivaluados</em> (ej. varias nacionalidades o teléfonos), almacenados vs. <em>derivados</em> (ej. Edad calculada desde Fecha de Nacimiento — siempre es mejor guardar la fecha de nacimiento).</li>
+              <li><strong>Entidades Fuertes y Débiles:</strong>
+                <ul>
+                  <li><em>Dependencia por existencia:</em> La ocurrencia débil desaparece si se borra la fuerte, pero tiene identificador propio (ej. Pedido respecto a Cliente).</li>
+                  <li><em>Dependencia por identificación:</em> Implica siempre dependencia por existencia y, además, la entidad débil necesita la clave primaria de la fuerte para identificarse (ej. Operación bancaria respecto a Cuenta).</li>
+                  <li><em>Participación en relaciones:</em> Aunque su relación identificadora con la fuerte es 1:N, una entidad débil puede participar en relaciones 1:N y N:M con otras entidades.</li>
+                </ul>
+              </li>
+              <li><strong>Generalización / Especialización (EER):</strong> Puede ser <em>Total</em> (toda ocurrencia del supertipo pertenece al menos a un subtipo) o <em>Parcial</em>; y <em>Disjunta</em> (ninguna ocurrencia pertenece a más de un subtipo) o <em>Solapada</em> (puede pertenecer a varios, p. ej. Director y Profesor en la Politécnica).</li>
+              <li><strong>Ciclos y redundancias:</strong> La presencia de un ciclo en un diagrama E/R no implica automáticamente que exista una interrelación redundante; deben analizarse las cardinalidades mínimas y la semántica.</li>
+            </ul>
+          </section>
+
+          <section class="topic-block" id="tema-4" data-topic="Tema 4">
+            <div class="topic-head">
+              <h3 class="topic-title">Tema 4 · Modelo Relacional y Paso de E/R a Tablas</h3>
+              <button type="button" class="btn is-secondary no-print" onclick="toggleReadTopic('tema-4', this)">Marcar leído</button>
+            </div>
+            <p>En el modelo relacional toda la información se representa en tablas (relaciones). El número de columnas es el <strong>grado</strong>; el número de filas o tuplas en un instante es la <strong>cardinalidad</strong>. El conjunto de valores válidos para un atributo es su <strong>dominio</strong> (que nunca contiene el valor nulo).</p>
+            <h4 class="sub-title">Claves y Reglas de Integridad</h4>
+            <ul>
+              <li><strong>Superclave:</strong> Conjunto de uno o más atributos que identifican unívocamente cada tupla.</li>
+              <li><strong>Clave candidata (clave):</strong> Superclave mínima (ningún subconjunto propio es superclave).</li>
+              <li><strong>Clave primaria:</strong> Clave candidata elegida por el diseñador.</li>
+              <li><strong>Integridad de la Entidad:</strong> Ningún atributo que forme parte de una clave primaria puede ser nulo (nunca registramos información de algo que no podemos identificar).</li>
+              <li><strong>Integridad Referencial:</strong> Toda clave ajena (foránea) no nula debe coincidir con un valor existente de la clave primaria referenciada. Políticas ante borrado/modificación en padre: <code>RESTRICT</code> / <code>NO ACTION</code> (impide si hay hijos), <code>CASCADE</code> (borra o actualiza automáticamente los hijos), <code>SET NULL</code> (pone a nulo la clave ajena) o <code>SET DEFAULT</code>.</li>
+            </ul>
+            <h4 class="sub-title">Reglas de Transformación del Diagrama E/R al Modelo Relacional</h4>
+            <table class="data-table">
+              <thead><tr><th>Elemento E/R</th><th>Transformación a Tablas</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Entidad fuerte</strong></td><td>Una tabla con sus atributos simples.</td></tr>
+                <tr><td><strong>Atributo compuesto</strong></td><td>Se descompone en columnas simples (genera más de 1 atributo).</td></tr>
+                <tr><td><strong>Atributo multivaluado</strong></td><td>Nueva tabla cuya clave primaria es (Clave de la entidad + Atributo multivaluado).</td></tr>
+                <tr><td><strong>Relación N:M</strong></td><td>Nueva tabla cuya clave es la concatenación de las claves primarias de ambas entidades + atributos propios de la relación.</td></tr>
+                <tr><td><strong>Relación 1:N</strong></td><td>Propagación de la clave del lado 1 hacia la tabla del lado N como clave ajena (si tiene muchos nulos o atributos propios puede crearse tabla aparte).</td></tr>
+                <tr><td><strong>Relación 1:1 (0,1)–(0,1)</strong></td><td>Al ser ambas opcionales, crear una tercera tabla con ambas claves evita almacenar valores nulos masivos.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="topic-block" id="tema-5" data-topic="Tema 5">
+            <div class="topic-head">
+              <h3 class="topic-title">Tema 5 · Diseño Relacional y Normalización</h3>
+              <button type="button" class="btn is-secondary no-print" onclick="toggleReadTopic('tema-5', this)">Marcar leído</button>
+            </div>
+            <p>La normalización evita redundancias y anomalías de inserción, borrado y actualización mediante la descomposición controlada de tablas apoyada en dependencias entre atributos.</p>
+            <ul>
+              <li><strong>Dependencia Funcional (A → B):</strong> Cada valor de A determina un único valor de B sin ambigüedad.</li>
+              <li><strong>Dependencia Funcional Completa (DFC):</strong> B depende de la clave compuesta {A, C} y no de ningún subconjunto propio de ella.</li>
+              <li><strong>Dependencia Transitiva (DT):</strong> A → B y B → C (donde B no es clave), por lo que C depende transitivamente de A a través de un atributo no clave.</li>
+            </ul>
+            <table class="data-table">
+              <thead><tr><th>Forma Normal</th><th>Condición que exige</th><th>Corrección típica</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1FN (Primera Forma Normal)</strong></td><td>Todos los atributos son atómicos y dependen funcionalmente de la clave (sin grupos repetitivos ni multivaluados).</td><td>Separar los atributos repetitivos en otra tabla añadiéndolos a la clave (ej. <code>LIBRO-AUTOR(ISBN, AUTOR)</code>).</td></tr>
+                <tr><td><strong>2FN (Segunda Forma Normal)</strong></td><td>Estar en 1FN y que todo atributo no clave tenga <strong>dependencia funcional completa</strong> respecto a la clave primaria (sin dependencias parciales).</td><td>Extraer a una nueva tabla los atributos que dependen solo de parte de la clave compuesta.</td></tr>
+                <tr><td><strong>3FN (Tercera Forma Normal)</strong></td><td>Estar en 2FN y no existir <strong>dependencias transitivas</strong> entre atributos no clave.</td><td>Separar el atributo puente y los dependientes de él a una nueva tabla. Si dos atributos alfanuméricos se determinan mutuamente, se elige como puente el de <strong>menor longitud</strong>.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="topic-block" id="tema-6" data-topic="Tema 6">
+            <div class="topic-head">
+              <h3 class="topic-title">Tema 6 · Lenguajes Formales: Álgebra y Cálculo Relacional</h3>
+              <button type="button" class="btn is-secondary no-print" onclick="toggleReadTopic('tema-6', this)">Marcar leído</button>
+            </div>
+            <ul>
+              <li><strong>Álgebra Relacional (procedimental):</strong> El usuario especifica <em>cómo</em> obtener el resultado encadenando operadores sobre tablas.</li>
+              <li><strong>Cálculo Relacional (declarativo/predicativo):</strong> El usuario indica <em>qué</em> desea obtener mediante fórmulas lógicas. En el <strong>Cálculo Relacional de Tuplas (CRT)</strong> las variables representan filas completas (base de <em>QUEL</em>); en el <strong>Cálculo Relacional de Dominios (CRD)</strong> representan valores de columnas individuales (base de <em>QBE</em>). Una expresión es <strong>segura</strong> si todos sus valores pertenecen al dominio de la fórmula. <em>SQL</em> combina estructuras del álgebra y el cálculo.</li>
+            </ul>
+            <table class="data-table">
+              <thead><tr><th>Operador Algebraico</th><th>Efecto sobre Grado (columnas) y Cardinalidad (filas)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Selección (σ)</strong></td><td>Mismo grado; cardinalidad ≤ original (puede ser igual si todas cumplen).</td></tr>
+                <tr><td><strong>Proyección (π)</strong></td><td>Grado ≤ original; cardinalidad ≤ original (elimina tuplas duplicadas resultantes).</td></tr>
+                <tr><td><strong>Unión (∪), Diferencia (−), Intersección (∩)</strong></td><td>Requieren <strong>tablas compatibles</strong> (mismo grado y mismos dominios en idéntica posición). Eliminan duplicados. Mismo grado.</td></tr>
+                <tr><td><strong>Producto Cartesiano (×)</strong></td><td>Grado = suma de grados (n + m); cardinalidad = producto de cardinalidades (c1 × c2).</td></tr>
+                <tr><td><strong>Producto Natural / Join (⋈)</strong></td><td>Combina producto cartesiano + selección por igualdad en atributos comunes y <strong>elimina los atributos duplicados</strong>.</td></tr>
+                <tr><td><strong>División (÷)</strong></td><td>Resuelve consultas con cuantificación universal: <em>"todos los..."</em> o <em>"todo"</em>.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="topic-block" id="anexo-practica" data-topic="Anexo Práctico">
+            <div class="topic-head">
+              <h3 class="topic-title">Anexo Práctico · Consultas de Examen y Modelado</h3>
+              <button type="button" class="btn is-secondary no-print" onclick="toggleReadTopic('anexo-practica', this)">Marcar leído</button>
+            </div>
+            <h4 class="sub-title">1. Consultas sobre ALUMNO, CURSO y MATRICULA</h4>
+            <p>Esquema: <code>ALUMNO(ID_AL, NOMBRE_A, EDAD, CIUDAD)</code> · <code>CURSO(COD_CURSO, NOMBRE_C, CREDITOS)</code> · <code>MATRICULA(ID_AL, COD_CURSO, NOTA)</code></p>
+            <div class="code-block">1) Nombre de alumnos matriculados en 'BD1':
+   Álgebra: π NOMBRE_A ( σ COD_CURSO='BD1' (ALUMNO ⋈ MATRICULA) )
+   SQL:     SELECT DISTINCT A.NOMBRE_A FROM ALUMNO A JOIN MATRICULA M ON A.ID_AL = M.ID_AL WHERE M.COD_CURSO = 'BD1';
+
+2) Créditos de cursos en los que 'A55' tiene nota > 9:
+   Álgebra: π CREDITOS ( σ ID_AL='A55' ∧ NOTA>9 (MATRICULA ⋈ CURSO) )
+   SQL:     SELECT C.CREDITOS FROM CURSO C JOIN MATRICULA M ON C.COD_CURSO = M.COD_CURSO WHERE M.ID_AL='A55' AND M.NOTA > 9;
+
+3) ID_AL y Nombre de alumnos de 'Madrid' en cursos de 6 créditos:
+   Álgebra: π ID_AL, NOMBRE_A ( σ CIUDAD='Madrid' ∧ CREDITOS=6 (ALUMNO ⋈ MATRICULA ⋈ CURSO) )
+
+4) ID de alumnos matriculados en TODOS los cursos (Cuantificación universal -> División):
+   Álgebra: ( π ID_AL, COD_CURSO (MATRICULA) ) ÷ ( π COD_CURSO (CURSO) )
+   SQL:     SELECT ID_AL FROM MATRICULA GROUP BY ID_AL HAVING COUNT(DISTINCT COD_CURSO) = (SELECT COUNT(*) FROM CURSO);</div>
+
+            <h4 class="sub-title">2. Claves de Diseño E/R: Caso Estación Espacial</h4>
+            <ul>
+              <li><strong>Tripulantes y Misiones (N:M con atributo de relación):</strong> <code>Participa(ID_Tripulante, ID_Mision, Rol)</code> porque un tripulante tiene un rol específico distinto en cada misión.</li>
+              <li><strong>Experimentos y Equipos con Científico y Consumo:</strong> Relación ternaria o entidad asociativa <code>Uso_Equipo(Cod_Exp, ID_Equipo, ID_Cientifico, Consumo_Energetico)</code> + especialización de <code>Equipo</code> en <code>Equipo_Sensible(Temp_Requerida)</code>.</li>
+              <li><strong>Trazabilidad de Accesos:</strong> Entidad o relación histórica con clave temporal <code>Registro_Acceso(ID_Acceso, ID_Tripulante, ID_Modulo, Timestamp, Sentido)</code> para no sobreescribir múltiples entradas/salidas.</li>
+              <li><strong>Alertas de Suministros:</strong> Relación binaria doble desde <code>Alerta_Emergencia</code> hacia <code>Modulo</code> (origen) y hacia <code>Ingeniero</code> (responsable) con gravedad y descripción.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </section>
   </div>
-</section>
+</div>
 
-<section class="contact" id="local">
-  <div class="wrap">
-    <div>
-      <div class="kicker">El local</div>
-      <h2 class="section-title">Encuéntranos</h2>
-      <div class="info-block">
-        <div class="label">Dirección</div>
-        <div class="value">Calle de la Bodeguilla, Zamora</div>
-      </div>
-      <div class="info-block">
-        <div class="label">Reservas</div>
-        <div class="value">reservas@labodeguilla.com · 980 000 000</div>
-      </div>
-      <div class="info-block">
-        <div class="label">Síguenos</div>
-        <div class="social-row">
-          <a href="#">Instagram</a>
-          <a href="#">Facebook</a>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="kicker">Horario</div>
-      <table class="hours-table">
-        <tr><td>Lunes — Martes</td><td>Cerrado</td></tr>
-        <tr><td>Miércoles — Jueves</td><td>20.00 – 02.00</td></tr>
-        <tr><td>Viernes — Sábado</td><td>20.00 – 04.00</td></tr>
-        <tr><td>Domingo</td><td>19.00 – 02.30</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wordmark">La Bodeguilla</div>
-  <p>© 2026 La Bodeguilla — Coctelería Rock, Zamora</p>
-</footer>
-
+<api-shim></api-shim>
 <script>
-  // Menú móvil
-  const toggle = document.getElementById('navToggle');
-  const links = document.getElementById('navLinks');
-  toggle.addEventListener('click', () => {
-    const isOpen = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', isOpen);
-  });
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    links.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }));
+const DECKS = [
+  { id: `all`, title: `Todos los tests mezclados`, desc: `Banco completo (oficiales + propios)` },
+  { id: `ex1c`, title: `Examen Oficial 1C`, desc: `20 preguntas · Regla 2 mal = -1 bien (mín. 10)` },
+  { id: `ex2c`, title: `Examen Oficial 2C`, desc: `11 preguntas · Polimorfismo, E/R y Relacional` },
+  { id: `ex_bbdd1`, title: `Examen Teórico BBDD 1`, desc: `20 preguntas · Ciclo completo Temas 1–6` },
+  { id: `ex_bbdd34`, title: `Exámenes Teóricos BBDD 3 y 4`, desc: `15 preguntas · Transacciones, SGBD y E/R` },
+  { id: `test1`, title: `Test 1 · Introducción y ANSI/SPARC`, desc: `28 preguntas · Conceptos básicos y niveles` },
+  { id: `test2`, title: `Test 2 · SGBD y Transacciones`, desc: `18 preguntas · Arquitectura interna y ACID` },
+  { id: `propio_er`, title: `Test Propio A · E/R y Paso a Tablas`, desc: `12 preguntas nuevas de examen y casos prácticos` },
+  { id: `propio_norm`, title: `Test Propio B · Normalización y Álgebra`, desc: `13 preguntas nuevas de 1FN–3FN y consultas` }
+];
 
-  // Genera los rayos radiales del hero, como en el emblema
-  (function buildRays(){
-    const svg = document.querySelector('.rays svg g');
-    const cx = 200, cy = 200, count = 48;
-    let inner, outer;
-    for(let i=0;i<count;i++){
-      const angle = (i / count) * Math.PI * 2;
-      inner = 130 + (i % 4 === 0 ? 0 : 14);
-      outer = inner + (i % 4 === 0 ? 70 : 34);
-      const x1 = cx + Math.cos(angle) * inner;
-      const y1 = cy + Math.sin(angle) * inner;
-      const x2 = cx + Math.cos(angle) * outer;
-      const y2 = cy + Math.sin(angle) * outer;
-      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
-      line.setAttribute('x1', x1); line.setAttribute('y1', y1);
-      line.setAttribute('x2', x2); line.setAttribute('y2', y2);
-      line.setAttribute('opacity', i % 4 === 0 ? 0.55 : 0.28);
-      svg.appendChild(line);
+const QUESTIONS = [
+  // --- EXAMEN 1C (20) ---
+  { id: `1c_1`, deck: `ex1c`, topic: `Tema 3 · E/R`, q: `Señala la respuesta verdadera sobre entidades débiles:`, opts: [
+    `Una entidad débil puede participar en relaciones N:M.`,
+    `Una entidad débil puede participar en relaciones 1:N y N:M.`,
+    `Una entidad débil sólo puede participar en relaciones 1:N.`
+  ], ans: 1, why: `Aunque la relación identificadora entre una entidad fuerte y una débil es 1:N (la fuerte domina a las N débiles), una entidad débil sí puede participar en otras relaciones tanto 1:N como N:M con otras entidades del modelo.` },
+  { id: `1c_2`, deck: `ex1c`, topic: `Tema 4 · Integridad`, q: `Si almaceno información de las personas que forman parte de una empresa y una abandona la empresa, lo normal es eliminar los datos relacionados con esa persona de forma automática debido a:`, opts: [
+    `La integridad de datos.`,
+    `La integridad de valores.`,
+    `La integridad referencial.`
+  ], ans: 2, why: `La integridad referencial regula la coherencia entre claves primarias y claves ajenas; mediante la opción en cascada (ON DELETE CASCADE), el borrado del registro padre elimina automáticamente las filas relacionadas en tablas hijas.` },
+  { id: `1c_3`, deck: `ex1c`, topic: `Tema 6 · Álgebra`, q: `Selecciona la respuesta correcta sobre la reunión natural o join:`, opts: [
+    `En la reunión natural o join se eliminan las tuplas duplicadas.`,
+    `En la reunión natural o join se eliminan los atributos duplicados.`,
+    `En la reunión natural o join se eliminan los dominios duplicados.`
+  ], ans: 1, why: `Según la definición formal del Tema 6, la reunión natural realiza un producto cartesiano, selecciona las tuplas con igualdad en los atributos comunes y finalmente elimina los atributos (columnas) duplicados.` },
+  { id: `1c_4`, deck: `ex1c`, topic: `Tema 1 · ANSI/SPARC`, q: `Señala la respuesta verdadera sobre los niveles de visión:`, opts: [
+    `Los datos almacenados en una base de datos y las relaciones establecidas entre ellos se definen en el nivel de visión.`,
+    `Si afirmo que en función del tipo de usuario que seas puedes acceder y manipular la información contenida en una base de datos, es debido a los diferentes niveles de visión que existen.`,
+    `a y b son correctas.`
+  ], ans: 1, why: `La opción a) es falsa porque la estructura global de datos y relaciones se define en el nivel conceptual, no en el de visión (externo). La opción b) es verdadera: las distintas vistas externas adaptan el acceso y manipulación según cada perfil de usuario.` },
+  { id: `1c_5`, deck: `ex1c`, topic: `Tema 1 · Lenguajes`, q: `Señala la respuesta correcta: "Las instrucciones que sirven para otorgar o denegar permisos a cada usuario sobre la base de datos son instrucciones que están escritas en":`, opts: [
+    `DML.`,
+    `DCL.`,
+    `Ninguna de las dos anteriores son ciertas.`
+  ], ans: 1, why: `DCL (Data Control Language) agrupa las sentencias encargadas de conceder o revocar privilegios y permisos de acceso (por ejemplo GRANT y REVOKE). DML manipula los datos.` },
+  { id: `1c_6`, deck: `ex1c`, topic: `Tema 1 · Esquema/Instancia`, q: `Señala la respuesta verdadera:`, opts: [
+    `La instancia de una base de datos permanece inalterable durante la vida de la base de datos.`,
+    `La estructura lógica de una base de datos se llama instancia.`,
+    `a y b son falsas.`
+  ], ans: 2, why: `Ambas son falsas: lo que permanece estable es el esquema (estructura lógica), mientras que la instancia es el conjunto de datos reales en un instante concreto y varía continuamente con cada alta, baja o modificación.` },
+  { id: `1c_7`, deck: `ex1c`, topic: `Tema 1 · Correspondencias`, q: `Cuando hago el diagrama entidad-relación, un atributo al pasarlo a tablas puede dar lugar a varios atributos:`, opts: [
+    `Esto no puede pasar, cada atributo graficado en el diagrama entidad-relación debe dar lugar a un solo atributo en el modelo relacional.`,
+    `Esto es debido a la correspondencia externa/externa.`,
+    `Esto es debido a la correspondencia externa/conceptual.`
+  ], ans: 2, why: `Un atributo compuesto del E/R se desdobla en varios campos en el nivel conceptual/relacional (por lo que la primera opción es falsa). La correspondencia externa/conceptual de ANSI/SPARC permite precisamente que un campo externo se corresponda con varios campos conceptuales o viceversa.` },
+  { id: `1c_8`, deck: `ex1c`, topic: `Tema 2 · Transacciones`, q: `Si afirmo "cuando se está ejecutando una transacción, se debe ejecutar por completo o no realizarse ninguna instrucción", nos estamos refiriendo a que:`, opts: [
+    `Las transacciones no se pueden ejecutar concurrentemente.`,
+    `Las transacciones deben ser atómicas.`,
+    `Las transacciones deben conservar la consistencia de la base de datos.`
+  ], ans: 1, why: `La atomicidad garantiza el principio de "todo o nada": si falla una instrucción intermedia, el SGBD deshace los cambios previos para no dejar la operación a medias.` },
+  { id: `1c_9`, deck: `ex1c`, topic: `Tema 3 · Ciclo de vida`, q: `En el proceso de realizar una base de datos, la comprobación de que todas las operaciones que permiten manipular los datos son realizadas por algunas funciones y que todos los datos que necesitan estas funciones estén almacenados se hace en:`, opts: [
+    `La fase de análisis.`,
+    `La fase de implantación.`,
+    `La fase de operación.`
+  ], ans: 0, why: `En la fase de análisis de requisitos se contrastan los requisitos de datos con los requisitos de aplicaciones/funciones (completitud funcional y de datos) antes de pasar al diseño conceptual y lógico.` },
+  { id: `1c_10`, deck: `ex1c`, topic: `Tema 1/4 · Conceptos`, q: `Selecciona la respuesta verdadera. "En una base de datos:"`, opts: [
+    `Los valores contenidos en la base de datos reciben el nombre de intensión.`,
+    `Los valores contenidos en la base de datos reciben el nombre de extensión.`,
+    `a y b son falsas.`
+  ], ans: 1, why: `La intensión es la definición o estructura del tipo de entidad/relación (el esquema), mientras que la extensión es el conjunto real de valores o tuplas contenidas en la base de datos en un momento dado.` },
+  { id: `1c_11`, deck: `ex1c`, topic: `Tema 3 · Entidades débiles`, q: `Selecciona la respuesta verdadera:`, opts: [
+    `Cuando existe una dependencia de identificación entre una entidad débil y una fuerte, obligatoriamente tiene que existir también dependencia de existencia.`,
+    `Cuando existe una dependencia de existencia entre una entidad débil y una fuerte, obligatoriamente tiene que existir también dependencia de identificación.`,
+    `Las dos respuestas anteriores son verdaderas.`
+  ], ans: 0, why: `Toda dependencia por identificación exige primero dependencia por existencia (si desaparece la fuerte, desaparece la débil) más la necesidad de heredar la clave fuerte. Lo contrario no es obligatorio: puede haber dependencia por existencia con identificador propio.` },
+  { id: `1c_12`, deck: `ex1c`, topic: `Tema 4 · Claves`, q: `Señala la respuesta verdadera sobre claves:`, opts: [
+    `La superclave para la cual ningún subconjunto propio es superclave es la definición de clave.`,
+    `La superclave elegida por el diseñador de la base de datos se denomina clave primaria.`,
+    `a y b son ciertas.`
+  ], ans: 2, why: `Una clave (candidata) es una superclave minimal (sin atributos sobrantes), y la clave primaria es precisamente la superclave candidata seleccionada por el diseñador para identificar las tuplas.` },
+  { id: `1c_13`, deck: `ex1c`, topic: `Tema 6 · Álgebra`, q: `Señala la respuesta verdadera sobre operadores del álgebra relacional:`, opts: [
+    `Cuando hago la proyección sobre una tabla el resultado será una tabla con el grado y la cardinalidad igual o menor que la tabla de partida.`,
+    `Cuando hacemos el producto cartesiano de dos tablas, la tabla resultante tendrá como grado el producto de los grados y como cardinalidad la suma de las cardinalidades.`,
+    `a y b son falsas.`
+  ], ans: 0, why: `En la proyección el grado es menor o igual (se eligen columnas) y la cardinalidad también es menor o igual porque el álgebra relacional elimina las tuplas duplicadas resultantes. La opción b) invierte las fórmulas: en el producto cartesiano el grado es la suma y la cardinalidad el producto.` },
+  { id: `1c_14`, deck: `ex1c`, topic: `Tema 6 · Álgebra`, q: `Señala la respuesta verdadera sobre operaciones conjuntistas:`, opts: [
+    `La operación de unión entre dos tablas da como resultado las tuplas que pertenecen a una de las dos tablas o a ambas, eliminando las tuplas duplicadas.`,
+    `Cuando realizamos el producto natural de dos tablas nunca eliminamos las tablas duplicadas.`,
+    `Cuando realizamos la operación de resta entre dos tablas el grado de la tabla resultante siempre será menor que el grado de las tablas de partida.`
+  ], ans: 0, why: `La unión relacional reúne las tuplas de R y R' eliminando duplicados al ser conjuntos. La resta exige tablas compatibles, por lo que conserva exactamente el mismo grado.` },
+  { id: `1c_15`, deck: `ex1c`, topic: `Tema 3/4 · Modelos`, q: `Selecciona la respuesta FALSA:`, opts: [
+    `"Ningún componente del valor de una clave primaria puede ser nulo o tener algún componente nulo" es la definición de integridad de la entidad.`,
+    `Una de las características del modelo jerárquico es que se puede relacionar la información con todo tipo de cardinalidades.`,
+    `Si traslado un atributo compuesto del modelo entidad-relación al modelo relacional, el número de atributos resultantes será mayor que 1.`
+  ], ans: 1, why: `La opción falsa es la segunda: el modelo jerárquico organiza los datos en árboles rígidos y sólo representa relaciones 1:N (un padre, varios hijos), no todo tipo de cardinalidades como N:M sin redundancia.` },
+  { id: `1c_16`, deck: `ex1c`, topic: `Tema 3 · Especialización`, q: `Queremos representar las personas de un organismo de lotería especializando Persona en Clientes y Empleados. Por norma vigente, quien trabaja en loterías no puede jugar. La relación entre las entidades especializadas es:`, opts: [
+    `Total y disjunta.`,
+    `Total y solapada.`,
+    `Parcial y solapada.`
+  ], ans: 0, why: `Al estar prohibido que un empleado juegue como cliente, nadie puede pertenecer a ambos subtipos a la vez: la especialización es disjunta (descarta las opciones solapadas) y cubre a las personas del dominio (total).` },
+  { id: `1c_17`, deck: `ex1c`, topic: `Tema 5 · Normalización`, q: `Señala la respuesta FALSA sobre la Primera Forma Normal:`, opts: [
+    `Si partimos de una tabla que tiene dos atributos, uno clave y otro no, la tabla siempre estará en primera forma normal pues dado un valor de clave siempre corresponderá un solo valor del no clave.`,
+    `Si partimos de una tabla que tiene dos atributos, uno clave y otro no, la tabla no tiene por qué estar siempre en primera forma normal pues dado un valor de clave puede no tener dependencia funcional con el otro atributo.`,
+    `Si partimos de una tabla con tres atributos donde dos no son clave y hay transitividad, es porque hay dependencia funcional entre los atributos no clave.`
+  ], ans: 0, why: `La afirmación falsa es la primera: que un atributo se haya declarado clave no garantiza 1FN si el otro atributo es multivaluado (no hay dependencia funcional; ej. LIBRO(ISBN, AUTOR) antes de incorporar AUTOR a la clave).` },
+  { id: `1c_18`, deck: `ex1c`, topic: `Tema 2 · SGBD`, q: `Dentro del sistema gestor de bases de datos, la parte que se ocupa de restaurar la base de datos cuando se ha producido un fallo es el:`, opts: [
+    `Compilador.`,
+    `Sistema operativo.`,
+    `Gestor de archivos.`
+  ], ans: 2, why: `En el esquema del SGBD del Tema 2, el compilador sólo traduce DDL/DML y el sistema operativo queda por debajo del SGBD; es el gestor de archivos (junto al subsistema de almacenamiento) el encargado de gestionar y restaurar los ficheros de datos ante fallos.` },
+  { id: `1c_19`, deck: `ex1c`, topic: `Tema 3 · Atributos`, q: `Supóngase que se necesita saber la edad de un animal en nuestra base de datos. La mejor opción es:`, opts: [
+    `Utilizar dos atributos, uno para almacenar la edad y otro para la fecha de nacimiento, siendo así más eficiente.`,
+    `Almacenar únicamente la edad en un atributo.`,
+    `Almacenar únicamente la fecha de nacimiento en un atributo.`
+  ], ans: 2, why: `La edad es un atributo derivado que cambia con el tiempo; guardar sólo la fecha de nacimiento evita inconsistencias y actualizaciones periódicas, calculando la edad dinámicamente cuando se consulte.` },
+  { id: `1c_20`, deck: `ex1c`, topic: `Tema 4 · Esquema`, q: `Señala la respuesta FALSA. "Cuando insertamos tuplas en una tabla de una base de datos estamos modificando":`, opts: [
+    `La extensión de la base de datos.`,
+    `El esquema de la base de datos.`,
+    `La cardinalidad de la tabla.`
+  ], ans: 1, why: `Insertar tuplas modifica la extensión (los datos actuales) y aumenta la cardinalidad (número de filas), pero nunca altera el esquema (la definición estructural de columnas y tablas).` },
+
+  // --- EXAMEN 2C (11) ---
+  { id: `2c_11`, deck: `ex2c`, topic: `Tema 3 · Especialización`, q: `Personas de la Politécnica: Director, secretarias, profesores, alumnos. La relación entre las entidades es:`, opts: [
+    `Total y disjunta.`,
+    `Parcial y solapada.`,
+    `Parcial y disjunta.`
+  ], ans: 1, why: `Es parcial porque existen otras personas en el centro (conserjes, mantenimiento, técnicos) fuera de esos cuatro grupos, y es solapada porque una misma persona puede tener varios roles (el Director es también profesor, o un alumno puede ejercer docencia/administración).` },
+  { id: `2c_12`, deck: `ex2c`, topic: `Tema 3 · E/R`, q: `Señala la respuesta verdadera. "En el diagrama entidad-relación":`, opts: [
+    `Siempre que hay un ciclo, la interrelación es redundante.`,
+    `La clave primaria de una entidad siempre tiene que estar formada por un único atributo.`,
+    `a y b son falsas.`
+  ], ans: 2, why: `Ambas son falsas: un ciclo puede representar relaciones semánticas distintas no redundantes (Tema 3), y una clave primaria puede ser compuesta (formada por varios atributos).` },
+  { id: `2c_13`, deck: `ex2c`, topic: `Tema 4 · Integridad`, q: `Si afirmo "En una base de datos relacional nunca registraremos información acerca de algo que no podemos identificar", es la definición de:`, opts: [
+    `Integridad referencial.`,
+    `Integridad de la entidad.`,
+    `La regla de la no subversión.`
+  ], ans: 1, why: `Es la explicación textual de la Regla de Integridad de la Entidad del Tema 4: ningún componente de la clave primaria puede ser nulo porque toda entidad registrada debe ser unívocamente identificable.` },
+  { id: `2c_14`, deck: `ex2c`, topic: `Tema 1 · Independencia`, q: `Si afirmamos "Los cambios en las tablas no deben alterar a las aplicaciones", es porque se cumple:`, opts: [
+    `La independencia lógica de datos.`,
+    `La independencia física de datos.`,
+    `La regla de la subversión.`
+  ], ans: 0, why: `Las tablas pertenecen al esquema lógico/conceptual; modificar su estructura sin afectar a los programas de aplicación ni vistas externas es la definición de independencia lógica.` },
+  { id: `2c_15`, deck: `ex2c`, topic: `Tema 4 · Paso a Tablas`, q: `Cuando transformamos el diagrama E/R al modelo relacional y da lugar a una tabla que contiene la llave de la entidad más un atributo, es porque estamos transformando:`, opts: [
+    `Un atributo obligatorio.`,
+    `Un atributo multivaluado.`,
+    `a y b son falsas.`
+  ], ans: 1, why: `Los atributos multivaluados no caben en una sola celda atómica en 1FN, por lo que generan una nueva tabla cuya clave primaria es la clave de la entidad original concatenada con dicho atributo.` },
+  { id: `2c_16`, deck: `ex2c`, topic: `Tema 4 · Paso a Tablas`, q: `Si en un diagrama E/R tenemos dos entidades en una relación 1:1 donde las cardinalidades mínimas de ambas son 0 y las máximas 1 (0,1)–(0,1), al pasar al modelo relacional conviene:`, opts: [
+    `Propagar las claves de una de las entidades a la otra entidad.`,
+    `Transformar cada entidad en una tabla y formar una tercera tabla con las dos llaves de las dos entidades.`,
+    `Ninguna de las dos opciones anteriores es válida.`
+  ], ans: 1, why: `Cuando ambas participaciones son opcionales (mínimo 0), propagar la clave en una tabla generaría gran cantidad de valores nulos en las tuplas que no participan. Crear una tercera tabla con ambas claves evita esos nulos.` },
+  { id: `2c_17`, deck: `ex2c`, topic: `Tema 1/6 · Lenguajes`, q: `Cuando accedemos a la información de una base de datos especificando qué queremos buscar sin indicar cómo conseguirlo, estamos utilizando un lenguaje de tipo:`, opts: [
+    `Algebraico.`,
+    `Procedimental.`,
+    `a y b son falsas.`
+  ], ans: 2, why: `Indicar qué se desea sin decir cómo obtenerlo corresponde a un lenguaje declarativo (no procedimental), como el Cálculo Relacional o SQL; tanto el álgebra relacional como los lenguajes procedimentales exigen indicar cómo operar.` },
+  { id: `2c_18`, deck: `ex2c`, topic: `Tema 6 · Selección`, q: `Selecciona la respuesta verdadera sobre el operador de selección (σ):`, opts: [
+    `El resultado de la consulta podría devolver una tabla con el mismo grado y la misma cardinalidad que la tabla de partida.`,
+    `El resultado devolverá siempre una tabla con el mismo grado y menor cardinalidad.`,
+    `El resultado devolverá una tabla con el mismo grado y mayor cardinalidad.`
+  ], ans: 0, why: `La selección filtra filas sin quitar columnas (mismo grado). Si todas las filas de la tabla cumplen la condición del predicado, devuelve exactamente la misma cardinalidad (≤ original, nunca mayor).` },
+  { id: `2c_19`, deck: `ex2c`, topic: `Tema 6 · Compatibilidad`, q: `Señala la respuesta verdadera sobre compatibilidad de tablas:`, opts: [
+    `Dos tablas son compatibles porque tienen la misma cardinalidad.`,
+    `Dos tablas son compatibles porque tienen el mismo grado y los atributos en la misma posición relativa están definidos sobre el mismo dominio.`,
+    `a y b son falsas.`
+  ], ans: 1, why: `Para aplicar unión, intersección o diferencia no hace falta igual número de filas (cardinalidad), sino igual número de columnas (grado) y coincidencia de dominios columna por columna.` },
+  { id: `2c_20`, deck: `ex2c`, topic: `Tema 4 · Dominio`, q: `Señala la respuesta verdadera: El conjunto de valores permitidos para un atributo se le llama:`, opts: [
+    `Dominio.`,
+    `Intensión.`,
+    `Cardinalidad.`
+  ], ans: 0, why: `El dominio define el rango de valores legales que puede tomar un atributo (sin incluir el valor nulo). Intensión es el esquema y cardinalidad es el número de tuplas.` },
+  { id: `2c_extra`, deck: `ex2c`, topic: `Tema 4 · Restricciones`, q: `En el modelo relacional, ¿qué afirmación sobre los valores nulos y los dominios es correcta?`, opts: [
+    `Los dominios pueden incluir el valor nulo como un dato más.`,
+    `Los dominios no pueden contener valores nulos, y las claves primarias tampoco pueden aceptarlos.`,
+    `Cualquier atributo clave puede ser nulo si la fila es opcional.`
+  ], ans: 1, why: `Según el Tema 4, los dominios no contienen valores nulos (el nulo representa ausencia o desconocimiento fuera del dominio) y la regla de integridad de entidad prohíbe nulos en la clave primaria.` },
+
+  // --- EXAMEN BBDD 1 (20) ---
+  { id: `b1_1`, deck: `ex_bbdd1`, topic: `Tema 1 · Ficheros`, q: `¿Qué problema de los sistemas de ficheros tradicionales se resuelve garantizando que los cambios en una cuenta bancaria no se pierdan si el sistema falla inmediatamente después?`, opts: [
+    `Redundancia.`,
+    `Rigidez de búsqueda.`,
+    `Atomicidad y durabilidad.`,
+    `Dependencia de programas.`
+  ], ans: 2, why: `La atomicidad garantiza que la transferencia no quede a medias y la durabilidad asegura que, una vez confirmada, sobreviva a fallos posteriores del sistema.` },
+  { id: `b1_2`, deck: `ex_bbdd1`, topic: `Tema 1 · ANSI/SPARC`, q: `En la arquitectura ANSI/X3/SPARC, ¿qué nivel describe cómo se almacenan realmente los datos en los dispositivos de almacenamiento?`, opts: [
+    `Nivel Externo.`,
+    `Nivel Conceptual.`,
+    `Nivel Interno.`,
+    `Nivel de Usuario.`
+  ], ans: 2, why: `El nivel interno (o físico) especifica ficheros, índices, punteros y organización real en disco; el conceptual describe la lógica global y el externo las vistas de usuario.` },
+  { id: `b1_3`, deck: `ex_bbdd1`, topic: `Tema 1 · Roles`, q: `¿Cuál es la función principal del Administrador de la Base de Datos (DBA)?`, opts: [
+    `Escribir programas de aplicación en lenguajes de alto nivel.`,
+    `Decidir el contenido de la base de datos y la estrategia de respaldo y recuperación.`,
+    `Consultar la base de datos únicamente para obtener informes de ventas.`,
+    `Diseñar el hardware de los discos duros.`
+  ], ans: 1, why: `El DBA gobierna los esquemas, permisos, políticas de copias de seguridad (backup), recuperación y optimización del rendimiento.` },
+  { id: `b1_4`, deck: `ex_bbdd1`, topic: `Tema 2 · SGBD`, q: `¿Qué componente del SGBD es responsable de traer los datos del disco a la memoria principal y gestionar la memoria caché?`, opts: [
+    `Compilador de DML.`,
+    `Gestor de memoria intermedia.`,
+    `Intérprete de DDL.`,
+    `Motor de evaluación de consultas.`
+  ], ans: 1, why: `El Gestor de Memoria Intermedia (Buffer Manager) decide qué bloques se suben de disco a RAM y qué páginas permanecen en caché.` },
+  { id: `b1_5`, deck: `ex_bbdd1`, topic: `Tema 3 · Diseño`, q: `En el ciclo de vida de una base de datos, la fase que obtiene una estructura de datos procesable por un SGBD pero depende sólo del modelo (y no del software específico) es:`, opts: [
+    `Diseño Conceptual.`,
+    `Diseño Lógico.`,
+    `Diseño Físico.`,
+    `Análisis de requisitos.`
+  ], ans: 1, why: `El Diseño Conceptual es independiente de cualquier modelo/SGBD; el Diseño Lógico depende del modelo (ej. relacional) pero no del producto concreto; el Físico ya depende del SGBD elegido.` },
+  { id: `b1_6`, deck: `ex_bbdd1`, topic: `Tema 3 · E/R`, q: `En el modelo Entidad-Relación, un atributo cuyo valor puede calcularse a partir de otro (como la edad a partir de la fecha de nacimiento) se denomina:`, opts: [
+    `Atributo multivaluado.`,
+    `Atributo compuesto.`,
+    `Atributo derivado.`,
+    `Atributo nulo.`
+  ], ans: 2, why: `Los atributos derivados se deducen algorítmicamente de otros atributos almacenados, evitando inconsistencias por duplicidad.` },
+  { id: `b1_7`, deck: `ex_bbdd1`, topic: `Tema 3 · Cardinalidad`, q: `¿Qué expresa la cardinalidad mínima (0,n) de una entidad en una relación?`, opts: [
+    `Que la participación de la entidad es obligatoria.`,
+    `Que la participación de la entidad es opcional.`,
+    `Que solo puede haber una instancia de la entidad.`,
+    `Que la entidad es necesariamente débil por identificación.`
+  ], ans: 1, why: `Un mínimo igual a 0 indica participación opcional (puede existir una ocurrencia sin asociarse a ninguna de la otra entidad); un mínimo de 1 indica participación obligatoria.` },
+  { id: `b1_8`, deck: `ex_bbdd1`, topic: `Tema 4 · Relacional`, q: `En el modelo relacional, el número de columnas de una tabla se denomina:`, opts: [
+    `Cardinalidad.`,
+    `Grado.`,
+    `Extensión.`,
+    `Dominio.`
+  ], ans: 1, why: `Grado = número de atributos (columnas); Cardinalidad = número de tuplas (filas).` },
+  { id: `b1_9`, deck: `ex_bbdd1`, topic: `Tema 4 · Integridad`, q: `¿Qué establece la Regla de Integridad de la Entidad en el modelo relacional?`, opts: [
+    `Que las claves ajenas deben ser siempre numéricas.`,
+    `Que ninguna fila de una tabla puede estar vacía.`,
+    `Que ningún componente de una clave primaria puede tener un valor nulo.`,
+    `Que el orden de las filas es fundamental para la integridad.`
+  ], ans: 2, why: `La integridad de entidad prohíbe valores nulos en cualquier atributo perteneciente a la clave primaria para garantizar la identificación inequívoca de cada fila.` },
+  { id: `b1_10`, deck: `ex_bbdd1`, topic: `Tema 4 · Paso E/R`, q: `Al pasar un diagrama E/R al modelo relacional, una relación de tipo Muchos a Muchos (N:M) se transforma en:`, opts: [
+    `Una clave ajena en la tabla del lado "M".`,
+    `Un atributo opcional en ambas tablas.`,
+    `Una nueva relación (tabla) cuya clave es la concatenación de las claves de las entidades que relaciona.`,
+    `Una fusión de las dos tablas originales en una sola.`
+  ], ans: 2, why: `Las relaciones N:M no se pueden resolver propagando una sola clave ajena sin duplicar filas o perder 1FN; siempre generan una tabla intermedia con las claves primarias de ambas entidades como claves ajenas y parte de la nueva clave primaria.` },
+  { id: `b1_11`, deck: `ex_bbdd1`, topic: `Tema 4 · Integridad`, q: `Si un borrado en la relación "padre" provoca automáticamente el borrado de las filas relacionadas en la relación "hija", estamos aplicando la opción:`, opts: [
+    `NO ACTION.`,
+    `RESTRICT.`,
+    `SET NULL.`,
+    `CASCADE.`
+  ], ans: 3, why: `CASCADE propaga en cascada el borrado o actualización hacia las filas hijas referenciadas. RESTRICT/NO ACTION impiden el borrado y SET NULL pone la clave ajena a nulo.` },
+  { id: `b1_12`, deck: `ex_bbdd1`, topic: `Tema 5 · Dependencias`, q: `¿Qué tipo de dependencia existe si un atributo B depende de A, y un atributo C depende de B?`, opts: [
+    `Dependencia Funcional Completa.`,
+    `Dependencia Parcial.`,
+    `Dependencia Transitiva.`,
+    `Dependencia Multivaluada.`
+  ], ans: 2, why: `Si A → B y B → C (siendo B no clave), C depende de A indirectamente mediante B: es una dependencia transitiva, que debe eliminarse al pasar a 3FN.` },
+  { id: `b1_13`, deck: `ex_bbdd1`, topic: `Tema 5 · Normalización`, q: `Una tabla está en Segunda Forma Normal (FN2) si:`, opts: [
+    `Está en FN1 y no tiene grupos repetitivos.`,
+    `Está en FN1 y todos los atributos no clave dependen de forma completa de la clave primaria.`,
+    `Está en FN1 y no tiene dependencias transitivas.`,
+    `Tiene al menos tres atributos y dos de ellos son claves externas.`
+  ], ans: 1, why: `La 2FN exige 1FN más ausencia de dependencias parciales respecto a claves compuestas: todo atributo no clave debe depender funcionalmente de la clave completa.` },
+  { id: `b1_14`, deck: `ex_bbdd1`, topic: `Tema 5 · Normalización`, q: `En el proceso de normalización a FN3, si tenemos dos atributos alfanuméricos que se determinan mutuamente, ¿cuál se elige como atributo "puente"?`, opts: [
+    `El que se haya definido primero en el esquema.`,
+    `El que tenga mayor longitud.`,
+    `El que tenga menor longitud.`,
+    `Ninguno, se debe crear un código numérico nuevo obligatoriamente.`
+  ], ans: 2, why: `Según la regla de normalización a 3FN del curso, ante dos atributos alfanuméricos mutuamente dependientes se escoge como atributo puente el de menor longitud para ahorrar espacio y evitar redundancia.` },
+  { id: `b1_15`, deck: `ex_bbdd1`, topic: `Tema 6 · Lenguajes`, q: `¿Cuál de los siguientes es un lenguaje procedimental que especifica cómo obtener el resultado mediante operadores?`, opts: [
+    `Cálculo Relacional de Tuplas.`,
+    `Cálculo Relacional de Dominios.`,
+    `Álgebra Relacional.`,
+    `SQL.`
+  ], ans: 2, why: `El Álgebra Relacional es procedimental (describe paso a paso la secuencia de operadores). Los cálculos relacionales y SQL son declarativos.` },
+  { id: `b1_16`, deck: `ex_bbdd1`, topic: `Tema 6 · Álgebra`, q: `En Álgebra Relacional, la operación que combina un producto cartesiano con una selección por igualdad de atributos comunes se llama:`, opts: [
+    `Unión.`,
+    `Proyección.`,
+    `Producto Natural (Join).`,
+    `Intersección.`
+  ], ans: 2, why: `El Producto Natural (⋈) equivale a producto cartesiano + selección por igualdad en atributos homónimos + eliminación de columnas duplicadas.` },
+  { id: `b1_17`, deck: `ex_bbdd1`, topic: `Tema 6 · Álgebra`, q: `¿Qué operador del Álgebra Relacional se utiliza para consultas que implican una condición universal del tipo "todos los..." o "todo"?`, opts: [
+    `Diferencia.`,
+    `Selección.`,
+    `División.`,
+    `Producto Cartesiano.`
+  ], ans: 2, why: `La división (÷) devuelve las tuplas de una relación que están asociadas con absolutamente todos los elementos de la segunda relación.` },
+  { id: `b1_18`, deck: `ex_bbdd1`, topic: `Tema 6 · Cálculo`, q: `¿Qué diferencia al Cálculo Relacional de Dominios (CRD) del Cálculo Relacional de Tuplas (CRT)?`, opts: [
+    `El CRD es procedimental y el CRT es declarativo.`,
+    `En el CRD las variables representan valores de columnas individuales; en el CRT representan filas completas.`,
+    `El CRT no permite el uso de cuantificadores universales.`,
+    `El CRD solo se utiliza en el lenguaje comercial SQL.`
+  ], ans: 1, why: `Ambos son declarativos y usan cuantificadores; la diferencia radica en el rango de las variables: en CRT recorren tuplas (filas) y en CRD recorren dominios (valores de columnas).` },
+  { id: `b1_19`, deck: `ex_bbdd1`, topic: `Tema 6 · Cálculo`, q: `Una expresión en el cálculo relacional se considera "segura" si:`, opts: [
+    `No permite el acceso a usuarios no autorizados.`,
+    `Los valores del resultado pertenecen necesariamente al dominio de la fórmula.`,
+    `No utiliza el operador de diferencia.`,
+    `Ha sido compilada por el administrador de la base de datos.`
+  ], ans: 1, why: `La seguridad en cálculo relacional impide resultados infinitos garantizando que todos los valores devueltos pertenezcan al dominio finito de la propia fórmula y de las relaciones implicadas.` },
+  { id: `b1_20`, deck: `ex_bbdd1`, topic: `Tema 6 · Lenguajes`, q: `¿Cuál de estos lenguajes comerciales se basa específicamente en el Cálculo Relacional de Dominios?`, opts: [
+    `QUEL.`,
+    `SQL.`,
+    `QBE (Query By Examples).`,
+    `ISBL.`
+  ], ans: 2, why: `QBE se basa en el Cálculo Relacional de Dominios; QUEL se basa en el Cálculo Relacional de Tuplas; SQL mezcla álgebra y cálculo; ISBL se basa en álgebra relacional.` },
+
+  // --- EXAMENES BBDD 3 Y 4 (15) ---
+  { id: `b3_1`, deck: `ex_bbdd34`, topic: `Tema 2 · ACID`, q: `[Ex. 3] ¿Qué propiedad de las transacciones garantiza que los cambios realizados por una operación confirmada perduren incluso ante un fallo del sistema operativo?`, opts: [
+    `Atomicidad.`,
+    `Consistencia.`,
+    `Aislamiento.`,
+    `Durabilidad.`
+  ], ans: 3, why: `La durabilidad asegura la persistencia permanente de las transacciones ya confirmadas (commit) frente a caídas de energía o fallos del sistema.` },
+  { id: `b3_2`, deck: `ex_bbdd34`, topic: `Tema 1 · ANSI/SPARC`, q: `[Ex. 3] En la arquitectura ANSI/X3/SPARC, el nivel que describe la estructura de datos física (ficheros, punteros, etc.) y busca el mayor rendimiento es el:`, opts: [
+    `Nivel Externo.`,
+    `Nivel Conceptual.`,
+    `Nivel Interno.`,
+    `Nivel Global.`
+  ], ans: 2, why: `El nivel interno define cómo se almacenan físicamente los registros, índices y rutas de acceso para optimizar el rendimiento.` },
+  { id: `b3_3`, deck: `ex_bbdd34`, topic: `Tema 2 · SGBD`, q: `[Ex. 3] ¿Cuál es la función del Gestor de Memoria Intermedia (Buffer Manager) dentro del SGBD?`, opts: [
+    `Traducir sentencias DML a instrucciones de bajo nivel.`,
+    `Traer los datos del disco a la memoria principal y decidir qué tratar en la caché.`,
+    `Comprobar las restricciones de integridad y autorización.`,
+    `Registrar las definiciones del esquema en el diccionario de datos.`
+  ], ans: 1, why: `Administra las páginas en memoria RAM (caché/buffer) reduciendo los costosos accesos a disco.` },
+  { id: `b3_4`, deck: `ex_bbdd34`, topic: `Tema 3 · Diseño`, q: `[Ex. 3] En el diseño de bases de datos, ¿qué fase se encarga de definir el Esquema Conceptual de forma totalmente independiente del SGBD que se vaya a utilizar?`, opts: [
+    `Diseño Físico.`,
+    `Análisis de requisitos.`,
+    `Diseño Lógico.`,
+    `Diseño Conceptual.`
+  ], ans: 3, why: `El Diseño Conceptual modela la semántica del negocio (E/R) sin depender de ningún modelo lógico ni fabricante de SGBD.` },
+  { id: `b3_5`, deck: `ex_bbdd34`, topic: `Tema 3 · Atributos`, q: `[Ex. 3] Según el Modelo Entidad-Relación, un atributo que puede tener varios valores para una misma entidad (como varias nacionalidades) se denomina:`, opts: [
+    `Atributo derivado.`,
+    `Atributo compuesto.`,
+    `Atributo multivaluado.`,
+    `Atributo atómico.`
+  ], ans: 2, why: `Un atributo multivaluado permite múltiples valores simultáneos para una misma instancia de entidad (a diferencia de los monovaluados).` },
+  { id: `b3_6`, deck: `ex_bbdd34`, topic: `Tema 3 · Débiles`, q: `[Ex. 3] Una entidad se considera "débil por identificación" cuando:`, opts: [
+    `Su existencia depende de una entidad fuerte pero tiene su propia clave primaria.`,
+    `No puede identificarse únicamente por sus propios atributos y requiere la clave de la entidad fuerte relacionada.`,
+    `Participa de forma obligatoria en todas las relaciones del diagrama.`,
+    `Proviene de un proceso de especialización descendente.`
+  ], ans: 1, why: `La opción a) describe la debilidad por existencia; la debilidad por identificación añade la incapacidad de identificarse por sí sola sin la clave de la entidad fuerte.` },
+  { id: `b3_7`, deck: `ex_bbdd34`, topic: `Tema 4 · Relacional`, q: `[Ex. 3] En el Modelo Relacional, el número de tuplas (filas) de una relación en un momento dado se conoce como:`, opts: [
+    `Grado.`,
+    `Esquema.`,
+    `Cardinalidad.`,
+    `Dominio.`
+  ], ans: 2, why: `Cardinalidad es el número de tuplas actuales de la relación; varía dinámicamente al insertar o borrar filas.` },
+  { id: `b3_8`, deck: `ex_bbdd34`, topic: `Tema 4 · Integridad`, q: `[Ex. 3] La Regla de Integridad Referencial establece que:`, opts: [
+    `Ningún componente de la clave primaria puede ser nulo.`,
+    `El orden de las tuplas en una relación es indiferente.`,
+    `Una clave ajena debe concordar con un valor de la clave primaria de la relación referenciada o ser nula.`
+  ], ans: 2, why: `Impide referencias huérfanas: toda clave foránea no nula debe apuntar a una tupla existente en la tabla referenciada.` },
+  { id: `b4_1`, deck: `ex_bbdd34`, topic: `Tema 1 · Persistencia`, q: `[Ex. 4] ¿Cómo se define la información persistente en el contexto de los sistemas de ficheros y bases de datos?`, opts: [
+    `Es la información que reside únicamente en la memoria principal o primaria.`,
+    `Es aquella que se puede recuperar de una sesión para la siguiente, almacenada en dispositivos como el disco duro.`,
+    `Son los datos volátiles que el sistema operativo manipula en tiempo real.`,
+    `Es la estructura de datos que solo contiene información codificada en binario.`
+  ], ans: 1, why: `Persistente significa que los datos sobreviven tras cerrar el programa o apagar el ordenador en almacenamiento secundario.` },
+  { id: `b4_2`, deck: `ex_bbdd34`, topic: `Tema 2 · ACID`, q: `[Ex. 4] ¿Cuál es la propiedad de una transacción que asegura que esta se realice por completo o no se realice en absoluto?`, opts: [
+    `Conservación de la Consistencia.`,
+    `Aislamiento.`,
+    `Atomicidad.`,
+    `Durabilidad.`
+  ], ans: 2, why: `Es la definición literal de atomicidad (unidad todo o nada).` },
+  { id: `b4_3`, deck: `ex_bbdd34`, topic: `Tema 1 · ANSI/SPARC`, q: `[Ex. 4] En la arquitectura de tres niveles ANSI/X3/SPARC, ¿qué nivel describe la base de datos desde un punto de vista semántico y global?`, opts: [
+    `Nivel Interno.`,
+    `Nivel Conceptual.`,
+    `Nivel Externo.`,
+    `Nivel Físico.`
+  ], ans: 1, why: `El nivel conceptual unifica toda la estructura de datos, entidades, relaciones y restricciones de la organización.` },
+  { id: `b4_4`, deck: `ex_bbdd34`, topic: `Tema 2 · SGBD`, q: `[Ex. 4] ¿Qué componente del SGBD es responsable de asignar espacio en disco y gestionar las estructuras de datos para representar la información?`, opts: [
+    `Gestor de memoria intermedia.`,
+    `Motor de evaluación de consultas.`,
+    `Gestor de archivos.`,
+    `Intérprete de DDL.`
+  ], ans: 2, why: `El gestor de archivos asigna bloques en disco y organiza físicamente los ficheros de datos e índices.` },
+  { id: `b4_5`, deck: `ex_bbdd34`, topic: `Tema 3 · Diseño`, q: `[Ex. 4] En el proceso de diseño de bases de datos, ¿qué fase depende del tipo de modelo del SGBD pero no del software específico elegido?`, opts: [
+    `Diseño Conceptual.`,
+    `Diseño Físico.`,
+    `Análisis de requisitos.`,
+    `Diseño Lógico.`
+  ], ans: 3, why: `El Diseño Lógico traduce el modelo conceptual a un modelo de representación (como el relacional), sin depender aún de Oracle, MySQL o PostgreSQL.` },
+  { id: `b4_6`, deck: `ex_bbdd34`, topic: `Tema 3 · E/R`, q: `[Ex. 4] Un atributo cuyo valor se puede calcular a partir de otros atributos existentes (como la edad a partir de la fecha de nacimiento) se denomina:`, opts: [
+    `Atributo compuesto.`,
+    `Atributo multivaluado.`,
+    `Atributo derivado.`,
+    `Atributo nulo.`
+  ], ans: 2, why: `Atributo derivado: no precisa almacenamiento físico propio porque se calcula desde otro atributo.` },
+  { id: `b4_7`, deck: `ex_bbdd34`, topic: `Tema 4 · Claves`, q: `[Ex. 4] ¿Qué es una superclave en el modelo relacional?`, opts: [
+    `Una clave candidata elegida por el diseñador.`,
+    `Un conjunto de uno o más atributos que identifican unívocamente a una entidad.`,
+    `Un atributo que permite valores nulos.`,
+    `Una clave foránea de otra tabla.`
+  ], ans: 1, why: `Toda superclave identifica de forma única cada tupla (aunque pueda contener atributos extra innecesarios; si es mínima se llama clave candidata).` },
+
+  // --- TEST 1 (28) ---
+  { id: `t1_1`, deck: `test1`, topic: `Tema 1 · Concepto`, q: `Una base de datos es:`, opts: [
+    `Una colección de programas para gestionar usuarios.`,
+    `Un conjunto de datos sin relación entre ellos.`,
+    `Una colección de datos interrelacionados y programas para acceder a ellos.`,
+    `Un sistema de almacenamiento temporal.`
+  ], ans: 2, why: `Integra datos relacionados entre sí junto con los mecanismos/metadatos y software necesarios para acceder y mantenerlos.` },
+  { id: `t1_2`, deck: `test1`, topic: `Tema 1 · Aplicaciones`, q: `Un ejemplo de aplicación de bases de datos sería:`, opts: [
+    `Control de versiones de software.`,
+    `Procesador de textos.`,
+    `Sistema de reservas de una línea aérea.`,
+    `Editor gráfico.`
+  ], ans: 2, why: `Los sistemas de reservas aéreas gestionan millones de vuelos, asientos y clientes de forma concurrente y transaccional mediante un SGBD.` },
+  { id: `t1_3`, deck: `test1`, topic: `Tema 1 · Persistencia`, q: `La información persistente se caracteriza por:`, opts: [
+    `Desaparecer al apagar el sistema.`,
+    `Guardarse únicamente en memoria principal.`,
+    `Mantenerse entre sesiones distintas.`,
+    `Ser temporalmente accesible.`
+  ], ans: 2, why: `La persistencia permite recuperar la información de una sesión de trabajo a la siguiente en almacenamiento no volátil.` },
+  { id: `t1_4`, deck: `test1`, topic: `Tema 1 · Ficheros`, q: `Un fichero binario:`, opts: [
+    `Contiene información codificada en formato alfanumérico.`,
+    `Solo puede leerse, no escribirse.`,
+    `Contiene datos directamente manipulables por la máquina.`,
+    `No puede comprimirse.`
+  ], ans: 2, why: `A diferencia de los ficheros de texto legible por humanos, los ficheros binarios almacenan secuencias de bytes interpretables directamente por los programas/máquina.` },
+  { id: `t1_5`, deck: `test1`, topic: `Tema 1 · Conceptos`, q: `Un campo en un registro es:`, opts: [
+    `Una colección de registros del mismo tipo.`,
+    `El conjunto de todos los datos de un fichero.`,
+    `Un elemento individual dentro de un registro.`,
+    `Un grupo de ficheros con la misma estructura.`
+  ], ans: 2, why: `Un campo es la mínima unidad lógica de información (p. ej. nombre o DNI); un conjunto de campos forma un registro, y varios registros forman una tabla.` },
+  { id: `t1_6`, deck: `test1`, topic: `Tema 1 · Ficheros`, q: `Uno de los principales problemas de los sistemas de ficheros tradicionales es:`, opts: [
+    `El bajo costo.`,
+    `La redundancia y la inconsistencia de datos.`,
+    `La facilidad de actualización.`,
+    `El acceso concurrente de usuarios.`
+  ], ans: 1, why: `Al duplicar ficheros por cada aplicación aparecen datos repetidos (redundancia) que acaban desincronizados (inconsistencia).` },
+  { id: `t1_7`, deck: `test1`, topic: `Tema 1 · Transacciones`, q: `La atomicidad en bases de datos significa que:`, opts: [
+    `Las operaciones deben ejecutarse parcialmente.`,
+    `Las transacciones se completan totalmente o no se realizan.`,
+    `Solo un usuario puede acceder a la vez.`,
+    `Los datos se almacenan por fragmentos.`
+  ], ans: 1, why: `Atomicidad equivale a ejecución indivisible ("todo o nada").` },
+  { id: `t1_8`, deck: `test1`, topic: `Tema 1 · SGBD`, q: `El objetivo principal de un SGBD es:`, opts: [
+    `Duplicar la información para seguridad.`,
+    `Almacenar y recuperar datos de forma eficiente y segura.`,
+    `Aumentar la redundancia para evitar pérdidas.`,
+    `Sustituir completamente al sistema operativo.`
+  ], ans: 1, why: `Un SGBD ofrece acceso rápido, seguro, concurrente y consistente controlando la redundancia.` },
+  { id: `t1_9`, deck: `test1`, topic: `Tema 1 · Independencia`, q: `La independencia física implica que:`, opts: [
+    `Se puede modificar el soporte físico sin afectar a las aplicaciones.`,
+    `Los usuarios deben conocer el formato físico de los datos.`,
+    `Los cambios en los datos físicos alteran las vistas externas.`,
+    `No se pueden cambiar las estructuras internas.`
+  ], ans: 0, why: `Gracias a la correspondencia conceptual/interna, reorganizar archivos o índices no rompe el esquema lógico ni las aplicaciones.` },
+  { id: `t1_10`, deck: `test1`, topic: `Tema 1 · Modelos`, q: `El modelo entidad-relación se utiliza para:`, opts: [
+    `Representar gráficamente la estructura lógica de la base de datos.`,
+    `Optimizar la velocidad de acceso físico.`,
+    `Generar automáticamente consultas SQL.`,
+    `Codificar los datos en binario.`
+  ], ans: 0, why: `El modelo E/R es un modelo conceptual semántico para representar entidades, atributos y relaciones antes de pasar a tablas.` },
+  { id: `t1_11`, deck: `test1`, topic: `Tema 1 · Relacional`, q: `En el modelo relacional, una tabla:`, opts: [
+    `Es una colección de registros del mismo tipo.`,
+    `Contiene solo un registro.`,
+    `Es una estructura tridimensional.`,
+    `No admite nombres de columnas.`
+  ], ans: 0, why: `Una tabla es una estructura bidimensional formada por filas (registros/tuplas) homogéneas del mismo tipo.` },
+  { id: `t1_12`, deck: `test1`, topic: `Tema 1 · Relacional`, q: `En una tabla relacional:`, opts: [
+    `Pueden existir registros duplicados.`,
+    `El orden de los registros afecta al resultado.`,
+    `No se permiten dos columnas con el mismo nombre.`,
+    `No se pueden añadir nuevas filas.`
+  ], ans: 2, why: `Las restricciones del modelo relacional prohíben columnas con nombres duplicados y registros duplicados, y hacen indiferente el orden de las filas.` },
+  { id: `t1_13`, deck: `test1`, topic: `Tema 1 · DDL`, q: `El lenguaje DDL sirve para:`, opts: [
+    `Consultar datos existentes.`,
+    `Controlar permisos de usuario.`,
+    `Definir la estructura de la base de datos.`,
+    `Manipular datos directamente.`
+  ], ans: 2, why: `DDL (Data Definition Language) crea y modifica el esquema: tablas, columnas, dominios y restricciones.` },
+  { id: `t1_14`, deck: `test1`, topic: `Tema 1 · Diccionario`, q: `El diccionario de datos contiene:`, opts: [
+    `Los datos de usuario.`,
+    `Copias de seguridad automáticas.`,
+    `Metadatos sobre la base de datos.`,
+    `Solo los índices físicos.`
+  ], ans: 2, why: `Almacena los metadatos: esquemas, reglas de correspondencia entre niveles, tipos de datos y restricciones.` },
+  { id: `t1_15`, deck: `test1`, topic: `Tema 1 · DML`, q: `El lenguaje DML permite:`, opts: [
+    `Crear nuevas tablas.`,
+    `Manipular o consultar los datos.`,
+    `Definir reglas de seguridad.`,
+    `Cambiar el formato de almacenamiento.`
+  ], ans: 1, why: `DML (Data Manipulation Language) realiza consultas, inserciones, actualizaciones y borrados sobre los registros.` },
+  { id: `t1_16`, deck: `test1`, topic: `Tema 1 · DCL`, q: `El lenguaje DCL se usa para:`, opts: [
+    `Otorgar o denegar permisos a usuarios.`,
+    `Crear vistas externas.`,
+    `Diseñar esquemas conceptuales.`,
+    `Ejecutar transacciones automáticas.`
+  ], ans: 0, why: `DCL (Data Control Language) gestiona el control de acceso y privilegios de los distintos usuarios.` },
+  { id: `t1_17`, deck: `test1`, topic: `Tema 1 · Usuarios`, q: `Los programadores de aplicaciones:`, opts: [
+    `Administran la estructura física de la base de datos.`,
+    `Escriben programas que interactúan con la base de datos.`,
+    `Solo crean las vistas externas.`,
+    `No acceden nunca a los datos.`
+  ], ans: 1, why: `Desarrollan el software de usuario en lenguajes anfitriones combinados con el sublenguaje de datos (ODBC, JDBC, DML embebido).` },
+  { id: `t1_18`, deck: `test1`, topic: `Tema 1 · Usuarios`, q: `El usuario final:`, opts: [
+    `Define los esquemas conceptuales.`,
+    `Crea procedimientos almacenados.`,
+    `Accede a los datos mediante consultas o aplicaciones.`,
+    `No interactúa con la base de datos.`
+  ], ans: 2, why: `El usuario final consume o actualiza la información a través de interfaces gráficas, formularios o consultas sencillas.` },
+  { id: `t1_19`, deck: `test1`, topic: `Tema 1 · DBA`, q: `El Administrador de Base de Datos (DBA):`, opts: [
+    `Solo se encarga del hardware.`,
+    `Controla la seguridad, respaldo y rendimiento del sistema.`,
+    `Diseña exclusivamente los programas de aplicación.`,
+    `No tiene acceso al contenido de la base de datos.`
+  ], ans: 1, why: `El DBA centraliza la administración técnica: integridad, seguridad, autorizaciones, copias de respaldo y ajuste físico.` },
+  { id: `t1_20`, deck: `test1`, topic: `Tema 1 · ANSI/SPARC`, q: `La abstracción de información se organiza en niveles:`, opts: [
+    `Externo, conceptual y físico.`,
+    `Usuario, sistema y hardware.`,
+    `Datos, metadatos y bitácora.`,
+    `Primario, secundario y terciario.`
+  ], ans: 0, why: `Los tres niveles clásicos de ANSI/SPARC son Externo (vistas), Conceptual (lógico global) e Interno/Físico.` },
+  { id: `t1_21`, deck: `test1`, topic: `Tema 1 · ANSI/SPARC`, q: `El nivel conceptual:`, opts: [
+    `Representa los datos físicos en disco.`,
+    `Describe los datos globales y sus relaciones.`,
+    `Contiene las vistas particulares de los usuarios.`,
+    `Depende del tipo de almacenamiento.`
+  ], ans: 1, why: `Captura la semántica global de toda la organización de manera independiente a la implementación física.` },
+  { id: `t1_22`, deck: `test1`, topic: `Tema 1 · ANSI/SPARC`, q: `El nivel externo se caracteriza por:`, opts: [
+    `Describir la estructura de almacenamiento.`,
+    `Ser común a todos los usuarios.`,
+    `Mostrar solo los datos de interés para un grupo o aplicación.`,
+    `Definir la estructura física del sistema.`
+  ], ans: 2, why: `Pueden existir múltiples subesquemas externos, cada uno adaptado a un rol de usuario o aplicación concreta.` },
+  { id: `t1_23`, deck: `test1`, topic: `Tema 1 · ANSI/SPARC`, q: `El nivel interno:`, opts: [
+    `Es independiente del hardware.`,
+    `Define la representación física de los datos y métodos de acceso.`,
+    `Se usa solo en sistemas distribuidos.`,
+    `No afecta al rendimiento.`
+  ], ans: 1, why: `Detalla cómo se graban los bytes en disco, los punteros, bloques e índices de acceso.` },
+  { id: `t1_24`, deck: `test1`, topic: `Tema 1 · Relacional`, q: `El modelo relacional representa las relaciones mediante:`, opts: [
+    `Árboles jerárquicos.`,
+    `Tablas con campos comunes.`,
+    `Redes de nodos.`,
+    `Diagramas E-R.`
+  ], ans: 1, why: `Las conexiones entre tablas se establecen implícitamente compartiendo campos comunes (claves primarias y ajenas).` },
+  { id: `t1_25`, deck: `test1`, topic: `Tema 1 · Independencia`, q: `La independencia lógica permite:`, opts: [
+    `Cambiar la estructura conceptual sin modificar las vistas externas.`,
+    `Alterar los discos sin tocar los programas.`,
+    `Cambiar los usuarios sin afectar los datos.`,
+    `Modificar los permisos físicos.`
+  ], ans: 0, why: `Aísla el nivel externo del conceptual ajustando la correspondencia externa/conceptual.` },
+  { id: `t1_26`, deck: `test1`, topic: `Tema 1 · Esquemas`, q: `Los esquemas representan:`, opts: [
+    `El contenido real de la base en un momento dado.`,
+    `La estructura lógica o física de la base de datos.`,
+    `Las transacciones en curso.`,
+    `Los índices secundarios.`
+  ], ans: 1, why: `El esquema es la descripción estructural (intensión); el contenido en un instante es la instancia.` },
+  { id: `t1_27`, deck: `test1`, topic: `Tema 1 · Instancia`, q: `Una instancia de base de datos es:`, opts: [
+    `La descripción general de los datos.`,
+    `El contenido actual de la base de datos.`,
+    `El modelo entidad-relación.`,
+    `Un subesquema físico.`
+  ], ans: 1, why: `Es la fotografía real de los registros almacenados en un momento concreto.` },
+  { id: `t1_28`, deck: `test1`, topic: `Tema 1 · ANSI/SPARC`, q: `El modelo de tres niveles ANSI/SPARC busca:`, opts: [
+    `Unificar los datos físicos con los externos.`,
+    `Aislar los distintos niveles y mantener la independencia.`,
+    `Fusionar las vistas con el nivel interno.`,
+    `Reemplazar el esquema conceptual.`
+  ], ans: 1, why: `Su gran objetivo es separar vistas de usuario, lógica global e implementación física para lograr independencia lógica y física.` },
+
+  // --- TEST 2 (18 completas) ---
+  { id: `t2_1`, deck: `test2`, topic: `Tema 2 · SGBD`, q: `Un SGBD (DBMS) se define como:`, opts: [
+    `Un conjunto de programas de compilación.`,
+    `Un conjunto de datos y programas que permiten el acceso a esos datos.`,
+    `Un sistema operativo para bases de datos.`,
+    `Una red de servidores conectados.`
+  ], ans: 1, why: `Integra la colección de datos junto con el software gestor que facilita su definición, acceso, seguridad e integridad.` },
+  { id: `t2_2`, deck: `test2`, topic: `Tema 2 · SGBD`, q: `El objetivo principal de un SGBD es:`, opts: [
+    `Generar automáticamente código fuente.`,
+    `Proporcionar una visión abstracta y eficiente de los datos al usuario.`,
+    `Eliminar la independencia de datos.`,
+    `Sustituir el hardware de almacenamiento.`
+  ], ans: 1, why: `Oculta los detalles complejos de almacenamiento físico ofreciendo una vista abstracta, segura y veloz.` },
+  { id: `t2_3`, deck: `test2`, topic: `Tema 2 · DDL`, q: `El DDL (Lenguaje de Descripción de Datos) se utiliza para:`, opts: [
+    `Manipular datos directamente.`,
+    `Definir el esquema de la base de datos.`,
+    `Controlar el acceso a los usuarios.`,
+    `Traducir programas a código máquina.`
+  ], ans: 1, why: `Permite especificar la estructura de tablas, tipos, índices y restricciones del esquema.` },
+  { id: `t2_4`, deck: `test2`, topic: `Tema 2 · DML`, q: `El DML (Lenguaje de Manipulación de Datos) se usa para:`, opts: [
+    `Consultar, insertar o modificar datos.`,
+    `Crear el diccionario de datos.`,
+    `Traducir instrucciones SQL a binario.`,
+    `Crear índices físicos.`
+  ], ans: 0, why: `Abarca las operaciones CRUD sobre los datos: consultar, insertar, actualizar y borrar.` },
+  { id: `t2_5`, deck: `test2`, topic: `Tema 2 · Precompilador`, q: `En un programa anfitrión que incluye sentencias DML, el precompilador DML sirve para:`, opts: [
+    `Comprimir los ficheros de base de datos.`,
+    `Traducir sentencias DML en instrucciones reconocibles por el compilador del lenguaje anfitrión.`,
+    `Ejecutar automáticamente las consultas SQL.`,
+    `Controlar el acceso concurrente.`
+  ], ans: 1, why: `Convierte las sentencias de base de datos incrustadas en llamadas a procedimientos válidas para el compilador anfitrión (C, Java, etc.).` },
+  { id: `t2_6`, deck: `test2`, topic: `Tema 2 · Acceso`, q: `El modo conversacional de un SGBD permite:`, opts: [
+    `Ejecutar consultas directamente desde un terminal.`,
+    `Acceder únicamente mediante programas compilados.`,
+    `Limitar el acceso de usuarios anónimos.`,
+    `Generar informes automáticamente.`
+  ], ans: 0, why: `En modo interactivo o conversacional el usuario escribe consultas directamente en consola y recibe la respuesta inmediata.` },
+  { id: `t2_7`, deck: `test2`, topic: `Tema 2 · SGBD`, q: `El gestor de archivos dentro del SGBD se encarga de:`, opts: [
+    `Procesar las consultas SQL.`,
+    `Comunicarse con el sistema operativo y controlar la organización física de la base de datos.`,
+    `Traducir el DDL.`,
+    `Crear interfaces gráficas de usuario.`
+  ], ans: 1, why: `Es la capa que dialoga directamente con el sistema operativo para administrar los archivos físicos en disco.` },
+  { id: `t2_8`, deck: `test2`, topic: `Tema 2 · Funciones`, q: `Entre las funciones principales del SGBD se encuentra:`, opts: [
+    `Asegurar la independencia de los datos.`,
+    `Evitar la abstracción de la información.`,
+    `Repetir datos en varios lugares.`,
+    `Desactivar la confidencialidad.`
+  ], ans: 0, why: `El Tema 2 enumera explícitamente: asegurar la independencia de datos, evitar redundancias, mantener coherencia y garantizar confidencialidad.` },
+  { id: `t2_9`, deck: `test2`, topic: `Tema 2 · Diccionario`, q: `El diccionario de datos sirve para:`, opts: [
+    `Guardar las copias de seguridad.`,
+    `Almacenar metadatos sobre la estructura de la base de datos.`,
+    `Ejecutar transacciones automáticas.`,
+    `Definir los permisos del sistema operativo.`
+  ], ans: 1, why: `Es la metabase donde residen las definiciones de tablas, vistas, correspondencias y restricciones.` },
+  { id: `t2_10`, deck: `test2`, topic: `Tema 2 · Transacciones`, q: `Una transacción es:`, opts: [
+    `Una copia de seguridad de la base de datos.`,
+    `Un conjunto de operaciones que forman una unidad lógica de trabajo.`,
+    `Una consulta no estructurada.`,
+    `Un proceso físico de almacenamiento.`
+  ], ans: 1, why: `Agrupa varias lecturas y escrituras relacionadas que deben tratarse de manera atómica y consistente.` },
+  { id: `t2_11`, deck: `test2`, topic: `Tema 2 · ACID`, q: `La atomicidad de una transacción implica que:`, opts: [
+    `Se ejecuta parcialmente.`,
+    `Se completa en su totalidad o no se ejecuta.`,
+    `Puede interrumpirse y continuar más tarde.`,
+    `No afecta a la consistencia de los datos.`
+  ], ans: 1, why: `O se confirman todas las operaciones de la transacción o se revierten todas por completo.` },
+  { id: `t2_12`, deck: `test2`, topic: `Tema 2 · ACID`, q: `La consistencia en las transacciones significa que:`, opts: [
+    `La base de datos mantiene un estado correcto antes y después de la transacción.`,
+    `Se pierden los cambios al terminar la transacción.`,
+    `El sistema operativo valida la estructura física.`,
+    `Las consultas no pueden anidarse.`
+  ], ans: 0, why: `Si la base de datos era válida al empezar, una ejecución aislada correcta la deja en otro estado que respeta todas las reglas de integridad.` },
+  { id: `t2_18`, deck: `test2`, topic: `Tema 2 · Buffer`, q: `El gestor de memoria intermedia tiene como tarea:`, opts: [
+    `Controlar el acceso a los índices.`,
+    `Gestionar qué datos se cargan desde disco a memoria principal y mantenerlos en caché.`,
+    `Crear nuevas estructuras lógicas.`,
+    `Traducir el DDL.`
+  ], ans: 1, why: `Optimiza la E/S gestionando el intercambio de bloques entre almacenamiento secundario y memoria principal.` },
+  { id: `t2_19`, deck: `test2`, topic: `Tema 2 · Índices`, q: `Los índices en un SGBD sirven para:`, opts: [
+    `Mejorar la seguridad.`,
+    `Permitir el acceso rápido a los datos.`,
+    `Guardar copias de seguridad.`,
+    `Crear vistas externas.`
+  ], ans: 1, why: `Actúan como estructuras de acceso rápido para localizar registros sin tener que recorrer toda la tabla secuencialmente.` },
+  { id: `t2_20`, deck: `test2`, topic: `Tema 2 · Consultas`, q: `El procesador de consultas tiene como función:`, opts: [
+    `Traducir y optimizar las consultas.`,
+    `Almacenar los datos físicos.`,
+    `Administrar los permisos de usuario.`,
+    `Crear estructuras de almacenamiento.`
+  ], ans: 0, why: `Analiza la sentencia, elige la estrategia de ejecución más eficiente y la prepara para el motor de evaluación.` },
+  { id: `t2_21`, deck: `test2`, topic: `Tema 2 · DDL`, q: `El intérprete de DDL se encarga de:`, opts: [
+    `Ejecutar consultas SQL de usuario.`,
+    `Interpretar instrucciones DDL y registrarlas en el diccionario de datos.`,
+    `Compilar las consultas de usuario final.`,
+    `Validar transacciones activas.`
+  ], ans: 1, why: `Procesa las definiciones de esquema y las persiste como metadatos en el diccionario de datos.` },
+  { id: `t2_22`, deck: `test2`, topic: `Tema 2 · DML`, q: `El compilador de DML realiza:`, opts: [
+    `La traducción de instrucciones DML a instrucciones de bajo nivel y su optimización.`,
+    `El almacenamiento de metadatos.`,
+    `La recuperación de copias de seguridad.`,
+    `La creación de índices secundarios.`
+  ], ans: 0, why: `Traduce las consultas de alto nivel a un plan de ejecución óptimo de bajo nivel.` },
+  { id: `t2_23`, deck: `test2`, topic: `Tema 2 · Evaluación`, q: `El motor de evaluación de consultas:`, opts: [
+    `Genera código SQL de alto nivel.`,
+    `Ejecuta las instrucciones de bajo nivel generadas por el compilador DML.`,
+    `Controla la seguridad de usuarios.`,
+    `Gestiona la concurrencia.`
+  ], ans: 1, why: `Es el componente final que ejecuta paso a paso el plan físico compilado para devolver las tuplas solicitadas.` },
+
+  // --- TEST PROPIO A: E/R Y PASO A RELACIONAL (12) ---
+  { id: `pa_1`, deck: `propio_er`, topic: `Propio · Caso Estación Espacial`, q: `[Caso Estación Espacial] Un tripulante participa en varias misiones y en cada misión puede desempeñar un Rol distinto. Al pasar al modelo relacional, ¿dónde debe situarse el atributo Rol?`, opts: [
+    `En la tabla TRIPULANTE.`,
+    `En la tabla MISION.`,
+    `En la nueva tabla intermedia PARTICIPA(ID_Tripulante, ID_Mision, Rol).`
+  ], ans: 2, why: `Rol depende de la pareja (Tripulante, Misión) y no de una sola entidad, por lo que es un atributo de la relación N:M y pasa a la tabla intermedia.` },
+  { id: `pa_2`, deck: `propio_er`, topic: `Propio · Caso Estación Espacial`, q: `[Caso Estación Espacial] Para registrar cada entrada y salida de un tripulante en un módulo (ID de acceso, timestamp, sentido), la relación entre Tripulante y Módulo:`, opts: [
+    `Debe propagarse como clave ajena sin historial.`,
+    `Requiere incluir ID de acceso (o Timestamp) en la clave para conservar múltiples accesos del mismo tripulante al mismo módulo.`,
+    `Sólo permite guardar la última entrada.`
+  ], ans: 1, why: `Si la clave fuese sólo (ID_Tripulante, ID_Modulo), no se podrían almacenar múltiples entradas/salidas a lo largo del tiempo por violación de clave primaria; se necesita ID_Acceso o Timestamp en la clave.` },
+  { id: `pa_3`, deck: `propio_er`, topic: `Propio · Relaciones Recursivas`, q: `Tenemos la relación recursiva 1:N "Trabajador Supervisa a Trabajador". ¿Cómo se transforma al modelo relacional sin crear tabla adicional?`, opts: [
+    `Creando una columna ID_Supervisor dentro de la propia tabla TRABAJADOR que referencia a ID_Trabajador.`,
+    `Duplicando todos los trabajadores en dos tablas idénticas.`,
+    `No se puede representar en el modelo relacional.`
+  ], ans: 0, why: `En relaciones recursivas 1:N se propaga la clave primaria de la misma tabla como clave ajena autorreferenciada (ID_Supervisor → ID_Trabajador).` },
+  { id: `pa_4`, deck: `propio_er`, topic: `Propio · Agregación`, q: `Según el Tema 4, si en un diagrama E/R tenemos una Agregación donde R relaciona ENTIDAD1 y ENTIDAD2, y R' relaciona esa agregación con ENTIDAD3, ¿qué columnas forma la tabla de R'?`, opts: [
+    `Solo la clave primaria de ENTIDAD3.`,
+    `Las claves primarias de R y de ENTIDAD3.`,
+    `No se transforma R' en tabla.`
+  ], ans: 1, why: `La regla de agregación del Tema 4 establece tablas para ENTIDAD1, ENTIDAD2, ENTIDAD3, R y una tabla para R' con las claves primarias de R y ENTIDAD3.` },
+  { id: `pa_5`, deck: `propio_er`, topic: `Propio · Cualidades E/R`, q: `¿Cuál de las siguientes NO es una de las 4 cualidades de los modelos conceptuales citadas en el Tema 3?`, opts: [
+    `Expresividad y Simplicidad.`,
+    `Minimalidad y Formalidad.`,
+    `Dependencia física del SGBD.`
+  ], ans: 2, why: `Las cuatro cualidades son Expresividad, Simplicidad, Minimalidad y Formalidad. Un modelo conceptual debe ser precisamente independiente del SGBD.` },
+  { id: `pa_6`, deck: `propio_er`, topic: `Propio · Modelo en Red`, q: `A diferencia del modelo jerárquico, el modelo lógico en red permite:`, opts: [
+    `Representar relaciones de muchos a muchos (N:N) mediante grafos sin introducir redundancias.`,
+    `Eliminar por completo el concepto de registro.`,
+    `Prescindir de enlaces entre nodos.`
+  ], ans: 0, why: `El modelo en red usa grafos arbitrarios con enlaces, superando la restricción jerárquica de árbol 1:N.` },
+  { id: `pa_7`, deck: `propio_er`, topic: `Propio · Nulos`, q: `Si en una tabla de empleados el atributo "Fecha_Ultima_Baja" está vacío para un empleado que nunca ha tenido una baja médica, se trata de un valor nulo por:`, opts: [
+    `Valor desconocido porque falta el dato.`,
+    `Valor inaplicable para esa tupla.`,
+    `Violación de integridad de entidad.`
+  ], ans: 1, why: `El Tema 3 distingue entre nulo por valor desconocido y nulo por valor inaplicable (como fecha de baja o título universitario si no aplica al caso).` },
+  { id: `pa_8`, deck: `propio_er`, topic: `Propio · Clave de relación`, q: `Si un conjunto de relaciones R entre E1 y E2 no tiene atributos propios y su cardinalidad es N:N, su clave primaria será:`, opts: [
+    `Únicamente la clave primaria de E1.`,
+    `La unión de las claves primarias de E1 y E2: (K1) ∪ (K2).`,
+    `Ninguna, las relaciones N:N no tienen clave.`
+  ], ans: 1, why: `Cuando R no tiene atributos y es N:N, la superclave formada por (K1) ∪ (K2) constituye directamente su clave primaria.` },
+  { id: `pa_9`, deck: `propio_er`, topic: `Propio · Paso 1:N`, q: `En una relación 1:N "Editorial (1,1) edita (1,n) Libro", ¿a qué tabla se propaga la clave y qué restricción lleva?`, opts: [
+    `Se propaga Cod_editorial a LIBRO como clave externa NOT NULL.`,
+    `Se propaga ISBN a EDITORIAL como clave primaria.`,
+    `Se crea obligatoriamente una tabla intermedia.`
+  ], ans: 0, why: `En 1:N la clave del lado 1 (Editorial) viaja al lado N (Libro). Como la participación de Libro es (1,1) obligatoria, la clave externa Cod_editorial debe llevar restricción NOT NULL.` },
+  { id: `pa_10`, deck: `propio_er`, topic: `Propio · Paso 1:1`, q: `En una relación 1:1 donde ambas entidades tienen cardinalidad (1,1), al transformar a relacional:`, opts: [
+    `Se puede propagar la clave a cualquiera de las dos tablas priorizando los accesos más frecuentes.`,
+    `Es imposible transformarla al modelo relacional.`,
+    `Siempre debe borrarse una de las entidades.`
+  ], ans: 0, why: `Cuando ambas son (1,1), propagar la clave en una de ellas no produce nulos; la elección depende de qué consultas sean más frecuentes y prioritarias.` },
+  { id: `pa_11`, deck: `propio_er`, topic: `Propio · Integridad`, q: `¿Qué opción de integridad referencial elegirías si al eliminar un Departamento no quieres borrar sus Empleados, sino dejarlos temporalmente sin departamento asignado?`, opts: [
+    `CASCADE.`,
+    `SET NULL.`,
+    `RESTRICT.`
+  ], ans: 1, why: `SET NULL pone a nulo la clave ajena Cod_Dpto en los empleados afectados (siempre que la columna admita nulos), conservando sus registros.` },
+  { id: `pa_12`, deck: `propio_er`, topic: `Propio · Restricciones`, q: `¿Cuál de las siguientes NO es una restricción inherente del modelo relacional?`, opts: [
+    `No hay tuplas duplicadas.`,
+    `El orden de las tuplas es significativo para las consultas.`,
+    `Toda relación está normalizada (valores atómicos en cada celda).`
+  ], ans: 1, why: `En el modelo relacional el orden de filas y de columnas es totalmente indiferente.` },
+
+  // --- TEST PROPIO B: NORMALIZACIÓN Y ÁLGEBRA (13) ---
+  { id: `pb_1`, deck: `propio_norm`, topic: `Propio · 1FN`, q: `Tenemos la tabla LIBRO(ISBN, TITULO, AUTOR) donde un mismo libro tiene varios autores. ¿Por qué NO está en 1FN?`, opts: [
+    `Porque TITULO depende transitivamente de AUTOR.`,
+    `Porque AUTOR es multivaluado y no depende funcionalmente de ISBN (un ISBN corresponde a varios autores).`,
+    `Porque tiene menos de 4 columnas.`
+  ], ans: 1, why: `Para un único ISBN hay múltiples valores de AUTOR, rompiendo la dependencia funcional y la atomicidad de 1FN. Se resuelve extrayendo LIBRO-AUTOR(ISBN, AUTOR).` },
+  { id: `pb_2`, deck: `propio_norm`, topic: `Propio · 2FN`, q: `En la tabla LINEA_PEDIDO(ID_Pedido, ID_Producto, Cantidad, Nombre_Producto), la clave es {ID_Pedido, ID_Producto}. ¿Por qué falla la 2FN?`, opts: [
+    `Porque Cantidad depende de ambos atributos clave.`,
+    `Porque Nombre_Producto depende sólo de ID_Producto (dependencia parcial, no completa de la clave).`,
+    `Porque ID_Pedido es nulo.`
+  ], ans: 1, why: `Nombre_Producto sólo necesita ID_Producto para quedar determinado; esa dependencia parcial viola la 2FN y obliga a llevar Nombre_Producto a la tabla PRODUCTO.` },
+  { id: `pb_3`, deck: `propio_norm`, topic: `Propio · 3FN`, q: `En EMPLEADO(DNI, Nombre, Cod_Dpto, Nombre_Dpto), DNI es clave primaria y Cod_Dpto → Nombre_Dpto. ¿En qué forma normal está la tabla?`, opts: [
+    `Está en 3FN porque no tiene clave compuesta.`,
+    `Está en 2FN pero NO en 3FN, por existir dependencia transitiva DNI → Cod_Dpto → Nombre_Dpto.`,
+    `No está ni en 1FN.`
+  ], ans: 1, why: `Al ser clave simple (DNI) no hay dependencias parciales (cumple 2FN), pero existe una dependencia transitiva entre dos atributos no clave (Cod_Dpto y Nombre_Dpto), violando la 3FN.` },
+  { id: `pb_4`, deck: `propio_norm`, topic: `Propio · Caso Consultas`, q: `[Caso ALUMNO/CURSO/MATRICULA] ¿Qué expresión de Álgebra Relacional obtiene el nombre de los alumnos matriculados en el curso 'BD1'?`, opts: [
+    `π NOMBRE_A ( σ COD_CURSO='BD1' (ALUMNO ⋈ MATRICULA) )`,
+    `σ NOMBRE_A ( π COD_CURSO='BD1' (ALUMNO × CURSO) )`,
+    `ALUMNO ÷ MATRICULA`
+  ], ans: 0, why: `Primero enlazamos ALUMNO y MATRICULA mediante reunión natural (⋈) por ID_AL, seleccionamos (σ) las filas de 'BD1' y proyectamos (π) el nombre.` },
+  { id: `pb_5`, deck: `propio_norm`, topic: `Propio · Caso Consultas`, q: `[Caso ALUMNO/CURSO/MATRICULA] ¿Qué operador del Álgebra Relacional es imprescindible para hallar el ID_AL de los alumnos matriculados en TODOS los cursos de la universidad?`, opts: [
+    `Intersección (∩).`,
+    `División (÷): π ID_AL, COD_CURSO (MATRICULA) ÷ π COD_CURSO (CURSO).`,
+    `Diferencia (−).`
+  ], ans: 1, why: `Toda consulta de cuantificación universal ("en todos los cursos") se resuelve directamente con el operador de División.` },
+  { id: `pb_6`, deck: `propio_norm`, topic: `Propio · Álgebra`, q: `¿Cómo puede expresarse la intersección (R ∩ R') utilizando únicamente el operador diferencia (−)?`, opts: [
+    `R − (R − R')`,
+    `(R − R') − R'`,
+    `R ∪ (R − R')`
+  ], ans: 0, why: `Si a R le quitamos los elementos que sólo están en R (es decir, R − R'), quedan exactamente los elementos comunes a R y R'.` },
+  { id: `pb_7`, deck: `propio_norm`, topic: `Propio · Álgebra`, q: `Si R tiene grado 3 y cardinalidad 4, y S tiene grado 2 y cardinalidad 5, ¿qué grado y cardinalidad tendrá el producto cartesiano R × S?`, opts: [
+    `Grado 6 y cardinalidad 9.`,
+    `Grado 5 y cardinalidad 20.`,
+    `Grado 5 y cardinalidad 9.`
+  ], ans: 1, why: `El grado del producto cartesiano es la suma de columnas (3 + 2 = 5) y la cardinalidad es el producto de filas (4 × 5 = 20).` },
+  { id: `pb_8`, deck: `propio_norm`, topic: `Propio · Álgebra`, q: `Si R y S son tablas compatibles de cardinalidad 10 y 6 respectivamente, la cardinalidad máxima posible de R ∩ S será:`, opts: [
+    `16`,
+    `6 (el mínimo de m y m')`,
+    `60`
+  ], ans: 1, why: `La intersección sólo contiene tuplas presentes en ambas tablas, por lo que nunca puede superar a la tabla más pequeña: cardinalidad ≤ min(m, m').` },
+  { id: `pb_9`, deck: `propio_norm`, topic: `Propio · Cálculo CRT`, q: `En el Cálculo Relacional de Tuplas (CRT), la expresión t ∈ r(ARTICULOS) ∧ t.color = "AZUL" indica:`, opts: [
+    `Un átomo de comparación con constante sobre una variable tupla t.`,
+    `Un operador procedimental de producto natural.`,
+    `Una definición de clave primaria.`
+  ], ans: 0, why: `En CRT, t varía sobre las filas de ARTICULOS y t.color = "AZUL" compara el atributo de la tupla con una constante del dominio.` },
+  { id: `pb_10`, deck: `propio_norm`, topic: `Propio · Lenguajes`, q: `Relaciona cada lenguaje comercial con su fundamento teórico según el Tema 6:`, opts: [
+    `QBE → Cálculo de Dominios; QUEL → Cálculo de Tuplas; Datalog → Prolog.`,
+    `QBE → Álgebra Relacional; SQL → Modelo Jerárquico.`,
+    `QUEL → Cálculo de Dominios; QBE → Cálculo de Tuplas.`
+  ], ans: 0, why: `Es el esquema exacto del Tema 6: QBE (CRD), QUEL (CRT), Datalog (lógica/Prolog) y SQL (mezcla de álgebra y cálculo).` },
+  { id: `pb_11`, deck: `propio_norm`, topic: `Propio · Caso Consultas`, q: `[Caso ALUMNO/CURSO/MATRICULA] Para obtener los créditos de los cursos en los que el alumno 'A55' tiene nota > 9, ¿qué tablas debemos combinar?`, opts: [
+    `ALUMNO y CURSO únicamente.`,
+    `MATRICULA y CURSO (mediante COD_CURSO).`,
+    `Sólo ALUMNO.`
+  ], ans: 1, why: `ID_AL y NOTA están en MATRICULA, y CREDITOS está en CURSO; no hace falta cruzar con ALUMNO porque ya conocemos el ID_AL ('A55').` },
+  { id: `pb_12`, deck: `propio_norm`, topic: `Propio · Normalización`, q: `Si una tabla resultante tras separar grupos repetitivos queda formada únicamente por dos atributos y ambos forman parte de la clave primaria (ej. LIBRO-AUTOR(ISBN, AUTOR)), ¿en qué forma normal está?`, opts: [
+    `No está en 1FN por no tener atributos no clave.`,
+    `Está normalizada porque no existen atributos no clave que incumplan dependencias funcionales.`,
+    `Tiene dependencia transitiva.`
+  ], ans: 1, why: `Como indica literalmente el Tema 5, al no existir ningún atributo fuera de la clave, no hay dependencias parciales ni transitivas posibles.` },
+  { id: `pb_13`, deck: `propio_norm`, topic: `Propio · Álgebra`, q: `¿Cuál de las siguientes afirmaciones sobre el operador Diferencia (R − R') es cierta?`, opts: [
+    `R − R' da el mismo resultado que R' − R.`,
+    `Devuelve las tuplas que pertenecen a R pero no a R', manteniendo el mismo grado n y cardinalidad ≤ |R|.`,
+    `No requiere que R y R' sean compatibles.`
+  ], ans: 1, why: `La diferencia no es conmutativa, exige compatibilidad de esquemas y el resultado conserva las n columnas con un subconjunto de las filas de R.` }
+];
+
+// Estado de la aplicación
+const APP_STATE = {
+  view: 'quiz',
+  deckId: 'ex1c',
+  mode: 'practice',
+  order: 'ordered',
+  onlyWrong: false,
+  currentIndex: 0,
+  activeQueue: [],
+  answers: {},      // { qId: chosenOptionIndex }
+  wrongIds: {},     // { qId: true }
+  readTopics: {}    // { topicId: true }
+};
+
+function safeSaveState() {
+  const payload = {
+    deckId: APP_STATE.deckId,
+    mode: APP_STATE.mode,
+    order: APP_STATE.order,
+    answers: APP_STATE.answers,
+    wrongIds: APP_STATE.wrongIds,
+    readTopics: APP_STATE.readTopics
+  };
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    window.notebookAppApi.setAppState(payload).catch(() => {});
+  }
+}
+
+function showNotice(text) {
+  const el = document.getElementById('quiz-notice');
+  if (!el) return;
+  if (!text) {
+    el.classList.add('is-hidden');
+    el.textContent = '';
+    return;
+  }
+  el.textContent = text;
+  el.classList.remove('is-hidden');
+}
+
+function switchView(target) {
+  APP_STATE.view = target;
+  const viewQuiz = document.getElementById('view-quiz');
+  const viewReader = document.getElementById('view-reader');
+  const tabQuiz = document.getElementById('tab-quiz');
+  const tabReader = document.getElementById('tab-reader');
+
+  if (!viewQuiz || !viewReader || !tabQuiz || !tabReader) return;
+
+  if (target === 'reader') {
+    viewQuiz.classList.add('is-hidden');
+    viewReader.classList.remove('is-hidden');
+    tabQuiz.classList.remove('is-active');
+    tabReader.classList.add('is-active');
+  } else {
+    viewReader.classList.add('is-hidden');
+    viewQuiz.classList.remove('is-hidden');
+    tabReader.classList.remove('is-active');
+    tabQuiz.classList.add('is-active');
+  }
+}
+
+function getQuestionsForDeck(deckId, onlyWrong) {
+  let pool = [];
+  if (onlyWrong) {
+    pool = QUESTIONS.filter(q => APP_STATE.wrongIds[q.id]);
+  } else if (deckId === 'all') {
+    pool = QUESTIONS.slice();
+  } else {
+    pool = QUESTIONS.filter(q => q.deck === deckId);
+  }
+  if (APP_STATE.order === 'shuffled') {
+    pool = pool.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
     }
-  })();
-</script>
+  }
+  return pool;
+}
 
+function buildQueue(keepNotice) {
+  if (!keepNotice) showNotice('');
+  APP_STATE.activeQueue = getQuestionsForDeck(APP_STATE.deckId, APP_STATE.onlyWrong);
+  APP_STATE.currentIndex = 0;
+  const summaryEl = document.getElementById('exam-summary');
+  if (summaryEl) summaryEl.classList.add('is-hidden');
+  renderDeckCards();
+  renderCurrentQuestion();
+  updateStatsUI();
+}
+
+function selectDeckFromDropdown(deckId) {
+  APP_STATE.onlyWrong = false;
+  APP_STATE.deckId = deckId;
+  buildQueue(false);
+  safeSaveState();
+}
+
+function selectDeckFromCard(deckId) {
+  APP_STATE.onlyWrong = false;
+  APP_STATE.deckId = deckId;
+  const sel = document.getElementById('select-deck');
+  if (sel) sel.value = deckId;
+  buildQueue(false);
+  safeSaveState();
+  const stage = document.getElementById('quiz-stage');
+  if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setQuizMode(mode) {
+  APP_STATE.mode = mode;
+  const summaryEl = document.getElementById('exam-summary');
+  if (summaryEl) summaryEl.classList.add('is-hidden');
+  renderCurrentQuestion();
+  safeSaveState();
+}
+
+function setOrderMode(order) {
+  APP_STATE.order = order;
+  buildQueue(false);
+  safeSaveState();
+}
+
+function startWrongReview() {
+  const wrongCount = Object.keys(APP_STATE.wrongIds).length;
+  if (wrongCount === 0) {
+    showNotice('No tienes preguntas falladas pendientes todavía. Responde algún test primero.');
+    return;
+  }
+  APP_STATE.onlyWrong = true;
+  showNotice(`Modo repaso activo: mostrando las ${wrongCount} preguntas en las que fallaste.`);
+  buildQueue(true);
+}
+
+function resetCurrentProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'Pulsa de nuevo para confirmar reinicio';
+    setTimeout(() => {
+      if (btn.dataset.armed === 'true') {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reiniciar progreso';
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = 'Reiniciar progreso';
+  APP_STATE.answers = {};
+  APP_STATE.wrongIds = {};
+  APP_STATE.onlyWrong = false;
+  showNotice('Progreso de tests reiniciado.');
+  buildQueue(true);
+  safeSaveState();
+}
+
+function renderDeckSelector() {
+  const sel = document.getElementById('select-deck');
+  if (!sel) return;
+  sel.innerHTML = '';
+  DECKS.forEach(d => {
+    const count = d.id === 'all' ? QUESTIONS.length : QUESTIONS.filter(q => q.deck === d.id).length;
+    const opt = document.createElement('option');
+    opt.value = d.id;
+    opt.textContent = `${d.title} (${count} preg.)`;
+    sel.appendChild(opt);
+  });
+  sel.value = APP_STATE.deckId;
+}
+
+function renderDeckCards() {
+  const grid = document.getElementById('deck-cards');
+  if (!grid) return;
+  grid.innerHTML = '';
+  DECKS.filter(d => d.id !== 'all').forEach(d => {
+    const qs = QUESTIONS.filter(q => q.deck === d.id);
+    let done = 0;
+    let ok = 0;
+    qs.forEach(q => {
+      if (APP_STATE.answers[q.id] !== undefined) {
+        done++;
+        if (APP_STATE.answers[q.id] === q.ans) ok++;
+      }
+    });
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'deck-card' + (!APP_STATE.onlyWrong && APP_STATE.deckId === d.id ? ' is-selected' : '');
+    btn.onclick = () => selectDeckFromCard(d.id);
+    btn.innerHTML = `
+      <div>
+        <h3 class="deck-title">${d.title}</h3>
+        <p class="deck-meta">${d.desc}</p>
+      </div>
+      <div class="chip-row">
+        <span class="chip" data-status="${done === qs.length && qs.length > 0 ? 'ok' : 'info'}">${done}/${qs.length} hechas</span>
+        ${done > 0 ? `<span class="chip" data-status="ok">${ok} aciertos</span>` : ''}
+      </div>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+function chooseOption(optIdx) {
+  const q = APP_STATE.activeQueue[APP_STATE.currentIndex];
+  if (!q) return;
+  APP_STATE.answers[q.id] = optIdx;
+  if (optIdx === q.ans) {
+    delete APP_STATE.wrongIds[q.id];
+  } else {
+    APP_STATE.wrongIds[q.id] = true;
+  }
+  renderCurrentQuestion();
+  renderDeckCards();
+  updateStatsUI();
+  safeSaveState();
+}
+
+function moveQuestion(delta) {
+  const next = APP_STATE.currentIndex + delta;
+  if (next >= 0 && next < APP_STATE.activeQueue.length) {
+    APP_STATE.currentIndex = next;
+    renderCurrentQuestion();
+  }
+}
+
+function jumpToQuestion(idx) {
+  if (idx >= 0 && idx < APP_STATE.activeQueue.length) {
+    APP_STATE.currentIndex = idx;
+    renderCurrentQuestion();
+  }
+}
+
+function finishExamMode() {
+  const summaryEl = document.getElementById('exam-summary');
+  if (!summaryEl) return;
+  const total = APP_STATE.activeQueue.length;
+  if (total === 0) return;
+
+  let hits = 0;
+  let misses = 0;
+  let blank = 0;
+  APP_STATE.activeQueue.forEach(q => {
+    const a = APP_STATE.answers[q.id];
+    if (a === undefined) blank++;
+    else if (a === q.ans) hits++;
+    else misses++;
+  });
+
+  // Regla oficial del Examen 1C: 2 erróneas anulan 1 bien
+  const netHits = Math.max(0, hits - (misses / 2));
+  const scoreOver10 = ((netHits / total) * 10).toFixed(2);
+  const scoreOver4 = ((netHits / total) * 4).toFixed(2);
+  const passedMin10 = hits >= 10 && total >= 20;
+
+  summaryEl.dataset.status = netHits >= total * 0.5 ? 'ok' : 'alert';
+  summaryEl.classList.remove('is-hidden');
+  summaryEl.innerHTML = `
+    <p class="explanation-title">Resultado del Simulacro Oficial (${total} preguntas)</p>
+    <p style="margin:0 0 0.5rem 0;">
+      <strong>Aciertos:</strong> ${hits} · <strong>Fallos:</strong> ${misses} (restan ${(misses / 2).toFixed(1)}) · <strong>En blanco:</strong> ${blank}
+    </p>
+    <p style="margin:0;">
+      <strong>Puntuación neta:</strong> ${netHits.toFixed(1)} / ${total} &rarr; <strong>${scoreOver10} sobre 10</strong> (equivalente a <strong>${scoreOver4} / 4 pts</strong> en parte test).
+      ${total === 20 ? (passedMin10 ? ' Cumples el mínimo de 10 aciertos para corregir el resto del examen.' : ' Atención: en el examen oficial 1C piden mínimo 10 aciertos brutos.') : ''}
+    </p>
+    <p style="margin:0.5rem 0 0 0; font-size:0.9rem;">Cambia a <strong>Modo Estudio</strong> arriba si quieres revisar ahora pregunta por pregunta el porqué de cada fallo.</p>
+  `;
+}
+
+function renderCurrentQuestion() {
+  const queue = APP_STATE.activeQueue;
+  const qCat = document.getElementById('q-category');
+  const qCounter = document.getElementById('q-counter');
+  const qText = document.getElementById('q-text');
+  const qOpts = document.getElementById('q-options');
+  const qExp = document.getElementById('q-explanation');
+  const qExpTitle = document.getElementById('q-exp-title');
+  const qExpBody = document.getElementById('q-exp-body');
+  const qBar = document.getElementById('q-progress-bar');
+  const qDots = document.getElementById('q-dots');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const btnFinish = document.getElementById('btn-finish-exam');
+  const deckBadge = document.getElementById('deck-badge');
+
+  if (!qText || !qOpts || !qExp || !qDots) return;
+
+  if (queue.length === 0) {
+    if (qCat) qCat.textContent = 'Sin preguntas';
+    if (qCounter) qCounter.textContent = '0 / 0';
+    qText.textContent = 'No hay preguntas en esta selección.';
+    qOpts.innerHTML = '';
+    qExp.classList.add('is-hidden');
+    qDots.innerHTML = '';
+    return;
+  }
+
+  const q = queue[APP_STATE.currentIndex];
+  const chosen = APP_STATE.answers[q.id];
+  const isPractice = APP_STATE.mode === 'practice';
+  const showFeedback = isPractice && chosen !== undefined;
+
+  if (deckBadge) {
+    deckBadge.textContent = APP_STATE.onlyWrong
+      ? `Repaso de falladas (${queue.length})`
+      : `${(DECKS.find(d => d.id === APP_STATE.deckId) || {}).title || 'Test'} · ${queue.length} preg.`;
+  }
+  if (qCat) qCat.textContent = q.topic;
+  if (qCounter) qCounter.textContent = `Pregunta ${APP_STATE.currentIndex + 1} de ${queue.length}`;
+  if (qBar) qBar.style.width = `${((APP_STATE.currentIndex + 1) / queue.length) * 100}%`;
+
+  let hits = 0;
+  let misses = 0;
+  queue.forEach(item => {
+    if (APP_STATE.answers[item.id] !== undefined) {
+      if (APP_STATE.answers[item.id] === item.ans) hits++;
+      else misses++;
+    }
+  });
+  const liveScore = document.getElementById('q-score-live');
+  const liveWrong = document.getElementById('q-wrong-live');
+  if (liveScore) liveScore.textContent = isPractice ? `Aciertos: ${hits}` : `Respondidas: ${hits + misses}`;
+  if (liveWrong) liveWrong.textContent = isPractice ? `Fallos: ${misses}` : `Restantes: ${queue.length - hits - misses}`;
+
+  qText.textContent = q.q;
+  qOpts.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  q.opts.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option-btn';
+    if (showFeedback) {
+      if (idx === q.ans) btn.classList.add('is-correct');
+      else if (idx === chosen) btn.classList.add('is-wrong');
+    } else if (chosen === idx) {
+      btn.classList.add('is-chosen');
+    }
+    btn.onclick = () => chooseOption(idx);
+    btn.innerHTML = `
+      <span class="option-letter">${letters[idx] || idx + 1}</span>
+      <span>${optText}</span>
+    `;
+    qOpts.appendChild(btn);
+  });
+
+  if (showFeedback) {
+    const ok = chosen === q.ans;
+    qExp.dataset.status = ok ? 'ok' : 'alert';
+    qExp.classList.remove('is-hidden');
+    if (qExpTitle) {
+      qExpTitle.textContent = ok
+        ? `¡Correcto! Respuesta ${letters[q.ans]}`
+        : `Incorrecto — Elegiste ${letters[chosen]}, pero la correcta es ${letters[q.ans]}`;
+    }
+    if (qExpBody) qExpBody.textContent = `Por qué: ${q.why}`;
+  } else {
+    qExp.classList.add('is-hidden');
+  }
+
+  if (btnPrev) btnPrev.disabled = APP_STATE.currentIndex === 0;
+  if (btnNext) btnNext.disabled = APP_STATE.currentIndex >= queue.length - 1;
+  if (btnFinish) btnFinish.classList.toggle('is-hidden', isPractice);
+
+  qDots.innerHTML = '';
+  queue.forEach((item, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot-btn';
+    const ans = APP_STATE.answers[item.id];
+    if (idx === APP_STATE.currentIndex) dot.classList.add('is-current');
+    if (ans !== undefined) {
+      if (isPractice) dot.classList.add(ans === item.ans ? 'is-ok' : 'is-err');
+      else dot.classList.add('is-answered');
+    }
+    dot.textContent = String(idx + 1);
+    dot.onclick = () => jumpToQuestion(idx);
+    qDots.appendChild(dot);
+  });
+}
+
+function updateStatsUI() {
+  const totalQ = QUESTIONS.length;
+  const answeredKeys = Object.keys(APP_STATE.answers);
+  let totalHits = 0;
+  answeredKeys.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    if (q && APP_STATE.answers[id] === q.ans) totalHits++;
+  });
+  const wrongCount = Object.keys(APP_STATE.wrongIds).length;
+  const readCount = Object.keys(APP_STATE.readTopics).length;
+
+  const sAns = document.getElementById('stat-answered');
+  const sAcc = document.getElementById('stat-accuracy');
+  const sHits = document.getElementById('stat-hits');
+  const sWrong = document.getElementById('stat-wrong');
+  const sRead = document.getElementById('stat-read');
+  const btnWrong = document.getElementById('btn-wrong-count');
+
+  if (sAns) sAns.textContent = `${answeredKeys.length} / ${totalQ}`;
+  if (sAcc) sAcc.textContent = answeredKeys.length > 0 ? `${Math.round((totalHits / answeredKeys.length) * 100)}%` : '—';
+  if (sHits) sHits.textContent = `${totalHits} aciertos acumulados`;
+  if (sWrong) sWrong.textContent = String(wrongCount);
+  if (sRead) sRead.textContent = `${readCount} / 7`;
+  if (btnWrong) btnWrong.textContent = String(wrongCount);
+}
+
+// --- COMPENDIO PDF ONLINE ---
+function scrollToTopic(topicId, btn) {
+  const el = document.getElementById(topicId);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const toc = document.getElementById('toc-list');
+  if (toc) {
+    toc.querySelectorAll('.toc-btn').forEach(b => b.classList.remove('is-active'));
+  }
+  if (btn) btn.classList.add('is-active');
+}
+
+function toggleReadTopic(topicId, btn) {
+  if (APP_STATE.readTopics[topicId]) {
+    delete APP_STATE.readTopics[topicId];
+    if (btn) btn.textContent = 'Marcar leído';
+  } else {
+    APP_STATE.readTopics[topicId] = true;
+    if (btn) btn.textContent = 'Leído';
+  }
+  updateStatsUI();
+  safeSaveState();
+}
+
+function syncReadButtons() {
+  document.querySelectorAll('.topic-block').forEach(sec => {
+    const id = sec.id;
+    const btn = sec.querySelector('button');
+    if (btn && APP_STATE.readTopics[id]) btn.textContent = 'Leído';
+  });
+}
+
+function filterCompendium(query) {
+  const q = (query || '').trim().toLowerCase();
+  const blocks = document.querySelectorAll('.topic-block');
+  let visible = 0;
+  blocks.forEach(block => {
+    const text = block.textContent.toLowerCase();
+    const match = !q || text.includes(q);
+    block.classList.toggle('is-hidden', !match);
+    if (match) visible++;
+  });
+  const status = document.getElementById('pdf-search-status');
+  if (status) {
+    status.textContent = q
+      ? `Mostrando ${visible} de ${blocks.length} bloques que coinciden con "${query}".`
+      : `Mostrando los ${blocks.length} bloques completos del temario oficial (Temas 1–6 y Casos Prácticos).`;
+  }
+}
+
+function printCompendiumPDF() {
+  switchView('reader');
+  filterCompendium('');
+  const searchInput = document.getElementById('pdf-search');
+  if (searchInput) searchInput.value = '';
+  setTimeout(() => { window.print(); }, 120);
+}
+
+function escapePdfLiteral(str) {
+  return str
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)')
+    .replace(/→/g, '->')
+    .replace(/←/g, '<-')
+    .replace(/↔/g, '<->')
+    .replace(/—/g, '-')
+    .replace(/–/g, '-')
+    .replace(/·/g, '-')
+    .replace(/π/g, 'PI')
+    .replace(/σ/g, 'SIGMA')
+    .replace(/⋈/g, 'JOIN')
+    .replace(/÷/g, '/')
+    .replace(/∪/g, 'U')
+    .replace(/∩/g, 'INT')
+    .replace(/−/g, '-')
+    .replace(/×/g, 'x')
+    .replace(/≤/g, '<=')
+    .replace(/≥/g, '>=')
+    .replace(/∧/g, 'AND');
+}
+
+function wrapPdfLines(text, maxChars) {
+  const out = [];
+  const paragraphs = text.split('\n');
+  paragraphs.forEach(p => {
+    const clean = p.trim();
+    if (!clean) { out.push(''); return; }
+    const words = clean.split(/\s+/);
+    let line = '';
+    words.forEach(w => {
+      if ((line + ' ' + w).trim().length > maxChars) {
+        if (line) out.push(line);
+        line = w;
+      } else {
+        line = line ? line + ' ' + w : w;
+      }
+    });
+    if (line) out.push(line);
+  });
+  return out;
+}
+
+function buildCompendiumPdfBytes() {
+  const docEl = document.getElementById('pdf-document');
+  if (!docEl) return null;
+
+  const allLines = [
+    'COMPENDIO COMPLETO DE BASES DE DATOS (TEMAS 1-6 + ANEXO PRACTICO)',
+    'Material de estudio y preparacion de examenes',
+    ''
+  ];
+  docEl.querySelectorAll('.topic-block').forEach(sec => {
+    const raw = (sec.innerText || '').replace(/Marcar le[ií]do|Le[ií]do/g, '');
+    const wrapped = wrapPdfLines(raw, 86);
+    wrapped.forEach(l => allLines.push(l));
+    allLines.push('');
+  });
+
+  const linesPerPage = 46;
+  const pagesLines = [];
+  for (let i = 0; i < allLines.length; i += linesPerPage) {
+    pagesLines.push(allLines.slice(i, i + linesPerPage));
+  }
+
+  // Objetos PDF: 1=Catalog, 2=Pages, 3=Font, luego por cada página (stream + page)
+  const objs = [];
+  const addObj = (body) => { objs.push(body); return objs.length; };
+
+  addObj(''); // placeholder Catalog (1)
+  addObj(''); // placeholder Pages (2)
+  const fontId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+
+  const pageIds = [];
+  pagesLines.forEach((pLines, pIdx) => {
+    const cmds = ['BT', '/F1 10 Tf', '48 790 Td', '15 TL'];
+    pLines.forEach((ln, lIdx) => {
+      const safe = escapePdfLiteral(ln);
+      if (lIdx === 0) cmds.push(`(${safe}) Tj`);
+      else cmds.push(`T* (${safe}) Tj`);
+    });
+    cmds.push(`0 -24 Td (Pagina ${pIdx + 1} de ${pagesLines.length}) Tj`);
+    cmds.push('ET');
+    const streamStr = cmds.join('\n');
+    const contentId = addObj(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream`);
+    const pageId = addObj(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+    pageIds.push(pageId);
+  });
+
+  objs[0] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
+
+  let pdfStr = '%PDF-1.4\n';
+  const offsets = [0];
+  objs.forEach((body, idx) => {
+    offsets.push(pdfStr.length);
+    pdfStr += `${idx + 1} 0 obj\n${body}\nendobj\n`;
+  });
+  const xrefOffset = pdfStr.length;
+  pdfStr += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i < offsets.length; i++) {
+    pdfStr += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdfStr += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+  const bytes = new Uint8Array(pdfStr.length);
+  for (let i = 0; i < pdfStr.length; i++) {
+    const code = pdfStr.charCodeAt(i);
+    bytes[i] = code <= 255 ? code : 63;
+  }
+  return bytes;
+}
+
+function downloadCompendiumPDF() {
+  const bytes = buildCompendiumPdfBytes();
+  if (!bytes) return;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    window.notebookAppApi.triggerFileDownload({
+      content: btoa(bin),
+      contentType: 'application/pdf',
+      encoding: 'BASE64',
+      filename: 'Compendio_Bases_de_Datos.pdf'
+    });
+    return;
+  }
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Compendio_Bases_de_Datos.pdf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadCompendiumText() {
+  const docEl = document.getElementById('pdf-document');
+  if (!docEl) return;
+  const lines = [];
+  lines.push('COMPENDIO COMPLETO DE BASES DE DATOS (TEMAS 1-6 + ANEXO PRACTICO)');
+  lines.push('====================================================================\n');
+  docEl.querySelectorAll('.topic-block').forEach(sec => {
+    lines.push(sec.innerText.replace(/\n{3,}/g, '\n\n'));
+    lines.push('\n--------------------------------------------------------------------\n');
+  });
+  const content = lines.join('\n');
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: 'text/plain',
+      encoding: 'UTF-8',
+      filename: 'Compendio_Bases_de_Datos.txt'
+    });
+  } else {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Compendio_Bases_de_Datos.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) {
+        if (saved.deckId) APP_STATE.deckId = saved.deckId;
+        if (saved.mode) APP_STATE.mode = saved.mode;
+        if (saved.order) APP_STATE.order = saved.order;
+        if (saved.answers) APP_STATE.answers = saved.answers;
+        if (saved.wrongIds) APP_STATE.wrongIds = saved.wrongIds;
+        if (saved.readTopics) APP_STATE.readTopics = saved.readTopics;
+      }
+    } catch (e) {}
+  }
+
+  renderDeckSelector();
+  const selMode = document.getElementById('select-mode');
+  const selOrder = document.getElementById('select-order');
+  if (selMode) selMode.value = APP_STATE.mode;
+  if (selOrder) selOrder.value = APP_STATE.order;
+
+  syncReadButtons();
+  buildQueue(false);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+initApp();
+</script>
 </body>
 </html>
